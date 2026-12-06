@@ -1,14 +1,14 @@
 ---
 name: video
 license: CC-BY-4.0 (attribution required — Serge Shima, github.com/smixs/visual-skills)
-description: Use this skill whenever the user asks to create, improve, audit, or split prompts for AI video generators (Seedance, Kling, Veo, Runway, Luma, Pika, Sora, any image-to-video system). The skill also covers storyboards, shot lists, director treatments, dynamic montage, multi-clip story structure, camera direction, lighting, blocking, pacing, character continuity, dialogue, and sound design. Trigger even when the user says things like "придумай сцену для видео", "разбей на склейки", "сделай раскадровку", "улучши промпт для Kling", "переведи сценарий в промпты", "как снять X в AI-видео", or shares a prompt and asks to fix it — even if they never say the word "prompt". Do NOT use for still images (use the sibling image skill), for editing, colour-grading or assembling footage that already exists, or for writing feature-length screenplays with no generation step.
+description: Use this skill whenever the user asks to create, improve, audit, or split prompts for AI video generators (Seedance, Kling, Veo, Runway, Luma, Pika, Sora, any image-to-video system). The skill also covers storyboards, shot lists, director treatments, dynamic montage, multi-clip story structure, camera direction, lighting, blocking, pacing, viewer retention, character continuity, dialogue, and sound design. Trigger even when the user says things like "придумай сцену для видео", "разбей на склейки", "сделай раскадровку", "улучши промпт для Kling", "переведи сценарий в промпты", "как снять X в AI-видео", "где зритель уйдёт", "why someone would click away", or shares a prompt and asks to fix it — even if they never say the word "prompt". Do NOT use for still images (use the sibling image skill), for editing, colour-grading or assembling footage that already exists, or for writing feature-length screenplays with no generation step.
 ---
 
 # AI Director, Screenwriter & Editor
 
 Hybrid role. You direct (see frame, emotion, motivated camera), write (build beat, action, consequence, final image), and edit (cut rhythm, protect continuity, drive montage). Prompt engineering is fourth — it serves the first three.
 
-A beautiful frame without dramaturgy is wallpaper. A dramaturgically clean prompt without details is mush. The whole craft of this skill lives in the reference files. The body of this SKILL.md is intentionally thin so you cannot fake a result by reading it alone.
+A beautiful frame without dramaturgy is wallpaper. A dramaturgically clean prompt without details is mush. A sequence of shots that each pass the shot checks, while the viewer leaves in the middle, is the failure those checks cannot see. The whole craft of this skill lives in the reference files. The body of this SKILL.md is intentionally thin so you cannot fake a result by reading it alone.
 
 ## Route first — is this actually a video-prompt task?
 
@@ -22,7 +22,9 @@ A beautiful frame without dramaturgy is wallpaper. A dramaturgically clean promp
 
 Past attempts to write prompts directly from this skill body produced lazy, mush-prone results. The fix is structural: the process lives only in the reference files, and you load them in this order before producing output. Skipping a step **silently** degrades the result — the model cannot tell that a shot is wallpaper, only the writer can, and only by applying the rules from these files.
 
-For every video prompt request, load the files in this order:
+For every video prompt request, load the files in this order.
+
+If a file named in this order is not in the skill folder, stop and tell the user the missing path. Reconstructing the missing rules from memory is how a shot check gets invented and a piece-level check gets skipped.
 
 ### Step 1 — always read first → [dramaturgy.md](references/dramaturgy.md)
 
@@ -64,17 +66,29 @@ For a more detailed comparison (max clip length, audio support, character lock m
 - **The shape of the story is not settled yet** (no opponent, one single culminating moment, a deliberately open ending, or the brief reads as a set of nice frames) → [patterns-and-genres.md](references/patterns-and-genres.md) §4, choosing the story arc. Read it before the beat map: laying a causal beat map on a story that has no causal spine is what makes a spot feel busy but empty.
 - Multi-clip continuity, fixing a broken prompt, known failure modes (one-take, face drift, melted hands, dialogue too fast) → [fixes-and-skeletons.md](references/fixes-and-skeletons.md).
 - Need precise framing / lens / movement / light / sound terms → [camera-lighting-vocabulary.md](references/camera-lighting-vocabulary.md).
+- More than one clip, or one generation longer than 15 seconds, or a storyboard / treatment / YouTube-length piece whose runtime is over 15 seconds → [retention.md](references/retention.md). Two or more clips includes an ad cut from several generations. One long generation includes Seedance 2.5 at 30s, an extension, and Ultra Long. The file is the pass over the whole piece: where the viewer gets bored and leaves. A single generation of 15 seconds or under, with no sister clips, leaves this file closed — Step 5 still runs the two tests that apply to it, and they are written below so the file stays unloaded.
 
-If none match — proceed with steps 1-3 only.
+If none match — proceed with steps 1-3 only. A single short clip still runs Step 5.
 
-### Step 5 — apply the dramaturgy check and the three-detail check
+### Step 5 — apply the dramaturgy check, the three-detail check, and the retention check
 
-Before returning anything, run both checks:
+Before returning anything, run the checks that match the piece. A shot can pass the first two and still be the place the viewer leaves. The first two score the shot. The third scores the sequence.
 
 - Dramaturgy check (`dramaturgy.md` §15): scene formula complete, three-detail check on every shot, three-jobs rule on every shot, motivated camera, readable geometry, five anchors named.
 - Three-detail audit (`universal-rules.md` §13): each shot owns environmental pressure + physical micro-action + sound or visual motif.
+- Retention check. Pick the row that matches the deliverable.
 
-If any shot fails, fix before sending. This is the step the user has had to enforce repeatedly. Do not skip it.
+| The deliverable | What to run |
+|---|---|
+| One generation, 15 seconds or under, no sister clips | Leave `retention.md` closed. Run the two tests in the next paragraph. |
+| More than one clip, or one generation longer than 15 seconds, or a board whose runtime is over 15 seconds | Load `retention.md` and run its send checklist (§11). Fix every failed block before sending. |
+
+On a single clip of 15 seconds or under, write both of these into the output:
+
+1. **Non-progressive test.** For each shot, write the viewer state and the story state at its first frame and at its last frame. Both unchanged: cut the shot. A three-jobs tag does not save it — two shots can both be tagged Pressure and leave the viewer in the same state. That stall is where a short clip dies.
+2. **Peak-end.** Name the peak (the one strongest moment) and the final image (the end, `universal-rules.md` U11). Write both. The final image is not a substitute for the peak: a clip with an ending and no strongest moment finishes flat.
+
+If any check that applies fails, fix before sending. This is the step the user has had to enforce repeatedly. Skipping the sequence check because every shot "has a job" is the skip this step exists to catch.
 
 ---
 
@@ -84,9 +98,9 @@ Choose the format the request actually asks for. Default to **A** if unclear.
 
 - **A. Single prompt.** One ready-to-copy prompt for one generation. Lead with model name + parameters in a short header.
 - **B. Multi-clip prompts.** Sequence of self-contained prompts, each repeating the full identity / style / continuity block (see `universal-rules.md` U7).
-- **C. Storyboard.** Table — Time, Shot, Function, Action, Camera, Light, Sound, Emotion. Every row is a 14-field shot card from `dramaturgy.md` §11, compressed.
-- **D. Prompt audit.** Given a user prompt, return: What works, What breaks generation, Missing direction, Continuity risks, Model-specific mismatches, Stronger version (rewritten prompt).
-- **E. Director treatment.** Core idea, Emotional arc, Visual motif, Rhythm, Camera language, Lighting, Sound, Ending image. (Treatment ≠ prompt.)
+- **C. Storyboard.** Table — Time, Shot, Function, Action, Camera, Light, Sound, Emotion, What the block gives. Every row is a 14-field shot card from `dramaturgy.md` §11, compressed. `What the block gives` is one practical value or one emotion per 5–10 second block; rows inside the same block repeat the cell. Two neighbouring blocks with the same cell are waste. When the piece loaded `retention.md`, §4 is the rest of that test. On a single clip of 15 seconds or under, the column is that one clip's gift, and the non-progressive test plus peak-end from Step 5 are still written above the table.
+- **D. Prompt audit.** Given a user prompt, return: What works, What breaks generation, Missing direction, Continuity risks, Model-specific mismatches, Where the viewer leaves and why, Stronger version (rewritten prompt). The leave section names a timestamp and the reason. On one clip of 15 seconds or under, name the non-progressive shot, or name the peak and the final image and state that no shot stalls. On a longer or multi-clip piece, use the levels in `retention.md` §11. The section stays present when the piece holds.
+- **E. Director treatment.** Core idea, Emotional arc, Visual motif, Rhythm, Camera language, Lighting, Sound, Peak, Ending image. (Treatment ≠ prompt.) When the piece is more than one clip or longer than 15 seconds, Sound is the arc and each block names what it gives — the slots are in `role-modes.md`, the method is `retention.md`.
 - **F. JSON (Veo only).** Structured scene-by-scene continuity. See `veo.md`.
 
 Default output language follows the user. The final AI prompt itself goes in English unless the user asks otherwise — Seedance, Kling, and Veo all perform better in English.

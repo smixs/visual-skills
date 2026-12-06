@@ -38,7 +38,9 @@ Visual motif. [one recurring visual element]
 Rhythm. [pace logic. slow build, rapid montage, still + sudden burst]
 Camera language. [dominant grammar. handheld intimacy, locked precision, gliding observer]
 Lighting. [dominant source and direction]
-Sound. [texture. ambient layers, music role, silence moments]
+Sound. [One clip, 15s or under: texture, ambient layers, music role, one silence. More than one block: the sound arc from retention.md §6 — per block, the feeling, diegetic or non-diegetic, one event or a named silence, which stem enters or leaves. One texture for the whole piece is a looping bed.]
+What each block gives. [When the piece is more than one clip or longer than 15s: one practical value or one emotion per 5–10s block. Two blocks with the same line are waste. Method: retention.md §4.]
+Peak. [the strongest moment, one sentence. Peak-end pairs this with the ending image. On one clip of 15s or under this is the Step 5 test; on a longer piece it is retention.md §10.]
 Ending image. [final frame in one sentence]
 ```
 
@@ -114,6 +116,8 @@ Dynamic montage is built through structure, not speed. Random fast cuts create v
 - Contrast speed and pause.
 - Sound-driven transitions.
 - One silence or stillness moment before a major impact.
+- Non-progressive test on every shot: viewer state and story state at the first frame and at the last. Both unchanged: cut the shot, even when it carries a function tag.
+- When the piece is more than one clip or longer than 15 seconds: load `retention.md` and run its send checklist before the cut is locked. The editor is who sees two blocks that feel the same.
 
 ### Output format. Timecoded beat sheet
 

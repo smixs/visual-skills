@@ -153,7 +153,7 @@ Common palettes.
 
 ## 8. Sound categories
 
-Even if the model does not generate audio, sound description helps structure rhythm.
+Even if the model does not generate audio, sound description helps structure rhythm. This list is the shelf. On a piece of more than one block (more than one clip, or one generation longer than 15 seconds), what you take off the shelf at each block — the feeling, the contrast, the stem that enters or leaves — is the sound arc in `retention.md` §6. Copying one row from this list onto every clip is a looping bed.
 
 Ambient.
 

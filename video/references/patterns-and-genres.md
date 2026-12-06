@@ -190,6 +190,10 @@ When moving from clip N to clip N+1, the first beat of the new clip should match
 
 Example. Clip 1 ends on him reaching into the fridge. Clip 2 opens on his hand inside the fridge at the same height and light.
 
+### Retention before the split
+
+A split that gives two neighbouring clips the same gift wastes one of them, however clean the continuity match is. Before locking the clip count, run `retention.md`: each 5–10 second block names what it gives, the sound changes at the boundary, and a clip whose viewer-state and story-state do not change is cut. One Seedance 2.5 generation longer than 15 seconds is still several blocks inside a single prompt — the same pass, written into the stages.
+
 ---
 
 ## 4. Choosing the story arc

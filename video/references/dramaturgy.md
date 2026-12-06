@@ -355,6 +355,8 @@ Run this six-point check before returning the final prompt to the user.
 
 If any answer is no, fix before sending. Step 2 is the most violated.
 
+These six points score the shot. They do not score the piece. A shot can pass all six and still be where the viewer leaves, because the previous shot already put them in the same state. When the deliverable is more than one clip, or longer than 15 seconds, run the retention check as well — SKILL.md Step 5, method in `retention.md`. On a single clip of 15 seconds or under, Step 5 runs the non-progressive test and peak-end without that file. The final image in point 6 is the end; the peak is a separate frame.
+
 ---
 
 *Author: Serge Shima ([t.me/aimastersme](https://t.me/aimastersme) · [sergeshima.com](https://sergeshima.com) · [aimasters.me](https://aimasters.me)) · License: CC BY 4.0 — attribution required · Source: [smixs/visual-skills](https://github.com/smixs/visual-skills)*

@@ -229,7 +229,8 @@ Fix. Compress to the 50-100 word range. Or switch to JSON which handles length b
 ```text
 [Subject performing action] in [environment]. [Camera framing + lens + movement]. [Lighting direction + color temperature]. [Style + mood + palette].
 
-Audio: [ambient sounds, SFX, music texture].
+Audio: [One clip, 15s or under: ambient, the SFX that mark the action, one music texture or a named silence, the sound of the final image.]
+[This clip is one of several in a longer piece: this block's row of the sound arc in retention.md §6. Name the feeling, whether it is diegetic or non-diegetic, one discrete event or a named silence, and which stem enters or leaves. Write the change inside this clip — "a piano note enters; there is no guitar" — not "continues from before." Do not copy one texture line across the piece.]
 Says: [character] says, "[dialogue, max 8 seconds of speech]."
 SFX: [punctual sound events].
 

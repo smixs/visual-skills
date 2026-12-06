@@ -165,7 +165,7 @@ Fourteen fields per storyboard row: framing, composition, camera, movement reaso
 
 </div>
 
-None of this is advice the agent is free to skip. `dramaturgy.md` loads before any model file, and the output is gated twice on the way out — the six-point dramaturgy check and a three-detail audit on every shot. A prompt that fails either one is not returned.
+None of this is advice the agent is free to skip. `dramaturgy.md` loads before any model file, and the output is gated on the way out — the six-point dramaturgy check and a three-detail audit on every shot, plus the retention check when the piece is more than one clip or longer than 15 seconds. A prompt that fails a check that applies to it is not returned.
 
 <div align="center"><sub><b>Six-point check before any prompt leaves the skill</b><br>scene formula &nbsp;·&nbsp; three details &nbsp;·&nbsp; three jobs &nbsp;·&nbsp; motivated camera &nbsp;·&nbsp; readable geometry &nbsp;·&nbsp; five anchors<br>Fail one, it does not ship. &nbsp;&nbsp;→&nbsp;&nbsp; <a href="video/references/dramaturgy.md">read the full layer</a></sub></div>
 
@@ -216,10 +216,10 @@ The `SKILL.md` body is a thin router; the craft lives in reference files the age
 1. **Dramaturgy** (`dramaturgy.md`) — scene formula, beats, shot functions, rhythm.
 2. **Universal rules** (`universal-rules.md`) — the 12 rules that hold for every model: prompt skeleton, character anchors, show-don't-tell, duration discipline, the final-image rule.
 3. **One model file** — `seedance.md`, `kling.md` or `veo.md`: exact syntax, multi-shot markers, dialogue protocols, reference tags, failure modes with fixes.
-4. **Task modules when needed** — storyboards and role modes, animatic keyframes, race-and-speed grammar, genre patterns, prompt-fix skeletons, camera and lighting vocabulary.
-5. **Two mandatory checks before output** — the six-point dramaturgy check and the three-detail audit on every shot. A prompt that fails either does not ship.
+4. **Task modules when needed** — storyboards and role modes, animatic keyframes, race-and-speed grammar, genre patterns, prompt-fix skeletons, camera and lighting vocabulary. A piece that is more than one clip, or longer than 15 seconds, also loads the retention pass (`retention.md`): the piece seen through the viewer's eyes, where they get bored and leave.
+5. **Checks before output** — the six-point dramaturgy check, the three-detail audit on every shot, and the retention check. On a single clip of 15 seconds or under the retention check is two tests: a shot whose viewer-state and story-state do not change is cut, and the peak is designated beside the final image. On a longer or multi-clip piece the full pass in `retention.md` runs. A prompt that fails a check that applies to it does not ship.
 
-Output formats: a single prompt, a stitched multi-clip sequence with continuity blocks, a storyboard table, a prompt audit ("what breaks, what's missing, stronger version"), a director treatment, or Veo JSON.
+Output formats: a single prompt, a stitched multi-clip sequence with continuity blocks, a storyboard table (with a column for what each 5–10 second block gives the viewer), a prompt audit ("what breaks, what's missing, where the viewer leaves and why, stronger version"), a director treatment, or Veo JSON.
 
 ## What the image skill does
 
@@ -281,6 +281,13 @@ cp -r visual-skills/video visual-skills/image ~/.claude/skills/
 > "Make a keyframe set for a 15-second product film, then Kling prompts to animate each"
 
 ## What's new
+
+<details>
+<summary><b>2026-12-06 — Retention pass</b></summary>
+
+New [`video/references/retention.md`](video/references/retention.md): a pass over the whole piece from the viewer's side, where they get bored and leave. Three levels (mechanical, experiential, narrative), visuals that are given time to read, sound as an arc instead of one looping bed, a wide-appeal filter, variety and the non-progressive test, hedonic and eudaimonic enjoyment, and a designated peak beside the existing final-image rule. Loaded when the piece is more than one clip or longer than 15 seconds. Storyboards gain a "What the block gives" column; prompt audits gain "Where the viewer leaves and why".
+
+</details>
 
 <details>
 <summary><b>2026-08-04 — Seedance 2.5 production reference</b></summary>

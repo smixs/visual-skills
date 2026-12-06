@@ -143,6 +143,8 @@ Official stability sweet spots:
 
 Divide the clip into consecutive stages. **One primary state change per stage, and always state the visible end state** — the end state is what the model steers toward (this is the U11 final-image rule, per stage).
 
+A stage whose end state is the same situation as its initial state is non-progressive — cut it or give it a real change. A generation longer than 15 seconds is more than one block: each stage names what it gives the viewer, and the audio changes at the stage boundary instead of one music line for the whole clip. That pass is `retention.md`. Write music in `( )` and effects in `< >` (§4); the arc is the content, the markers are the syntax.
+
 ```text
 [Generation Goal] Generate a <video type>. The central subject is <subject>,
 and the primary event is <story summary>.
