@@ -238,7 +238,7 @@ Run before every panel ships. Drop the panel if it fails.
 - [ ] **No face**, or a face fragmented past usefulness (silhouette / reflection only).
 - [ ] **Sound cell filled** even though the panel is a still — what audio underlies the held frame, where the cut bites (`dramaturgy.md` §11).
 - [ ] **Earns its density slot** — a held beat gets one panel, a bang gets a burst; the board reads as an accelerating tachometer on mute (§3).
-- [ ] **Block gift, when the board is longer than 15 seconds** — the 5–10 second block this panel sits in has a `What the block gives` cell, and the neighbouring block's cell is a different gift (`retention.md` §4). A 15-second-or-under board writes the one gift once, plus the peak and the final image.
+- [ ] **Block gift** — when the board is more than one clip, or longer than 15 seconds, load `retention.md` and give each block a cell. Neighbouring blocks differ, except a repeat that file keeps (Arc 3 residue, pattern 6, a rising race repeat, a repeat the brief named). A single clip of 15 seconds or under writes the one gift once, plus the peak and the final image. The peak and the final image are not required to sit next to each other in time.
 
 If a panel survives the list, it is an *opornyi kadr*, not wallpaper. Hand it to `seedance.md` / `kling.md` / `veo.md` as the locked first frame.
 

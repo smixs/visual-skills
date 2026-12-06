@@ -116,7 +116,7 @@ Dynamic montage is built through structure, not speed. Random fast cuts create v
 - Contrast speed and pause.
 - Sound-driven transitions.
 - One silence or stillness moment before a major impact.
-- Non-progressive test on every shot: viewer state and story state at the first frame and at the last. Both unchanged: cut the shot, even when it carries a function tag.
+- Non-progressive test on every shot: viewer state and story state at the first frame and at the last. Both unchanged: cut the shot, even when it carries a function tag. Keep a hold the piece already chose: the pause before the impact, the Arc 3 residue, a pattern-6 repeat, a race repeat at a higher intensity, or a repeat the brief named. When the brief is one continuous shot, rewrite inside the shot. Do not add a cut.
 - When the piece is more than one clip or longer than 15 seconds: load `retention.md` and run its send checklist before the cut is locked. The editor is who sees two blocks that feel the same.
 
 ### Output format. Timecoded beat sheet
