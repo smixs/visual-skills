@@ -207,7 +207,7 @@ A Sportsman-tree drag run, cold palette, no faces — ~13 panels using the card.
 | 22.5–26.5 | Finish | Impact | Slicks blown-up and distorted, two cars inches apart across the line | slight high, finish-cam | cold-white finish pool | sound peak → cut | margin |
 | 26.5–30.0 | Hand unclenches / chute | Aftermath / Exit | Fingers release the wheel; chute bloomed, smoke drifting through a beam | ECU then rear wide (settling) | single cold rim, residue haze | hard cut to silence, one breath | consequence / release |
 
-What each block gives on this 30-second board (one cell per block, `retention.md` §4). Neighbours differ. The three amber panels stay: each new bulb is a new state, so they pass the non-progressive test. Peak: the launch bang at 10.3. Final image: the hand unclenching in the chute, not the finish line.
+What each block gives on this 30-second board (one cell per block, `retention.md` §4). On this board the neighbours differ because the intensity rises. The three amber panels stay: each new bulb is a higher state, which is the rising repeat `race-and-speed.md` keeps, not a violation of the non-progressive test. A second panel at the same intensity would go. Peak: the launch bang at 10.3, a moment inside the cut. Final image: the hand unclenching in the chute, not the finish line. A one-take version of this spot would put that peak and that final image at two times in the same shot, and would stay no-music (`race-and-speed.md`, the machine talks).
 
 | Block | What the block gives |
 |---|---|

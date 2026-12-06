@@ -264,7 +264,7 @@ Table with columns.
 | 0-1s | WS | Establish | Man walks to fridge | 35mm, slow push-in | Cold fluorescent overhead | Fridge hum | Exhaustion | The night is empty and he is hungry. Emotion. |
 | 1-2s | MCU | Reveal | He opens fridge door | 50mm, static | Cold fridge light as key | Door seal pop | Anticipation | The night is empty and he is hungry. Emotion. |
 
-`What the block gives` is one practical value or one emotion per 5–10 second block. Rows inside that block repeat the cell. A new synonym on every row is the same gift in disguise. Two neighbouring blocks with the same cell are waste — cut or change one (`retention.md` §4). On a single clip of 15 seconds or under the column is that clip's one gift; still name the peak and the final image above the table.
+`What the block gives` is one practical value or one emotion per block. Rows inside that block repeat the cell. A new synonym on every row is the same gift in disguise. Two neighbouring blocks with the same cell are waste — cut or change one — except a repeat `retention.md` keeps: Arc 3 residue, pattern 6, a race repeat at rising intensity. On a single clip of 15 seconds or under the column is that clip's one gift; still name the peak and the final image above the table. The same exceptions apply to the non-progressive test on that clip (SKILL.md Step 5).
 
 Adjust row count to clip length.
 

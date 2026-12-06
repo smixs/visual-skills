@@ -192,7 +192,7 @@ Example. Clip 1 ends on him reaching into the fridge. Clip 2 opens on his hand i
 
 ### Retention before the split
 
-A split that gives two neighbouring clips the same gift wastes one of them, however clean the continuity match is. Before locking the clip count, run `retention.md`: each 5–10 second block names what it gives, the sound changes at the boundary, and a clip whose viewer-state and story-state do not change is cut. One Seedance 2.5 generation longer than 15 seconds is still several blocks inside a single prompt — the same pass, written into the stages.
+Before locking the clip count, run `retention.md`. It grades the arc you chose here. It does not replace it. A neighbouring pair with the same gift is waste except where that file's subordination table keeps the repeat: Arc 3 residue, pattern 6, a race repeat at rising intensity. A clip whose viewer-state and story-state do not change is cut, except a hold this arc or the rhythm ladder already named. Sound changes at the boundary in the shape the piece already has — a stem when there is music, a diegetic layer when there is none. One Seedance 2.5 generation longer than 15 seconds is still several blocks inside a single prompt. A one-take stays one shot.
 
 ---
 

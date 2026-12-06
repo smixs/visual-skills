@@ -4,8 +4,31 @@ Dramaturgy, the three-detail check, and motivated camera score **each shot**. A 
 
 Shot craft stays where it is. Scene formula, three jobs, the Rule of Six, five anchors: `dramaturgy.md`. Details audit: `universal-rules.md` U12. Final image: `universal-rules.md` U11. Story shape: `patterns-and-genres.md` §4. This file does not restyle any of that. It asks a different question: where does the viewer get bored and leave, and what is the fix before the prompts are written.
 
+The symptoms above are not orders. A residue that stays in one place, a piece with no music, and a one-take are forms the other files already allow. Retention adapts to the choice already made. It does not replace it.
+
+## Subordination
+
+When a row of this table and a check below disagree, the row wins. Retention still runs. It runs in the shape the chosen arc, model, and genre allow. It does not delete that choice, and it does not get skipped because a per-shot rule already passed.
+
+| Already chosen | What retention does |
+|---|---|
+| An arc in `patterns-and-genres.md` §4 | Grades that arc. Arc 3 stays context, one instant, residue. Arc 5 stays an open question. Arc 2 stays a turn without an invented opponent. |
+| The brief asks for one continuous shot | Peak and final image are times inside that shot. No cut is added (`seedance-25.md` §17). An accidental one-take when the brief asked for cuts is still the failure in `fixes-and-skeletons.md` §2. This row does not protect it. |
+| No music — the brief, `kling.md`, `seedance.md` "no music", or `race-and-speed.md` "let the machine talk" | The boundary change is diegetic. No score is added. |
+| No dialogue | The discrete sound event is not a spoken line. |
+| Pattern 6 (`patterns-and-genres.md` §1), or a race object repeated at rising intensity (`race-and-speed.md` §2 and §4) | The repeat stays. A repeat at the same intensity, delivering the same fact, goes. |
+| The pause before the impact (`dramaturgy.md` §12), or the Arc 3 residue | The hold stays. A second hold that repeats a hold already given goes. |
+| Rhythm-ladder inserts shorter than a second (`dramaturgy.md` §10, §12) | They stay short. The one-second floor is only for a graphic the viewer must read. |
+| Seedance 2.5 | A readable graphic's window is at least 3 seconds (`seedance-25.md` §6). Do not demand a one-second window that model will not execute. |
+| On-screen text banned by the brief or the model file | The explanation is a prop or a picture, not type. |
+| The continuity block repeated on every clip (`universal-rules.md` U7, `patterns-and-genres.md` §3) | Not implied repetition. Leave it. |
+| U11 on a clip that is not the last | That frame is the handoff into the next clip. It is not a second climax. The piece's final image is the last clip's. |
+| A model duration shorter than 5 seconds (Veo 4s, `universal-rules.md` U10) | That clip is one short block. Do not pad it. |
+| A genre file's own vocabulary (`race-and-speed.md` captions, the tree, the slick) | Stays, shown in the picture. The wide-appeal filter does not delete it, and does not delete the subject the brief named. |
+
 ## Contents
 
+Subordination (above) — existing arc, model, and genre choices win
 1. When to run this pass
 2. Terms (one word each)
 3. Why the shot checks get trusted instead
@@ -37,13 +60,13 @@ Someone opened this file on a single 5-second clip: close it and use Step 5. App
 
 Use these words. A synonym here is a different object, and the check becomes ungradeable.
 
-- **Block.** A 5–10 second stretch the viewer experiences as one unit. A 5-second clip is one block. A 30-second generation holds several. A **beat** (`dramaturgy.md` §10) is the dramatic step (Hook, Pressure, Crack) and is not always 5–10 seconds — do not swap the words.
-- **Shot.** A cut inside a block.
+- **Block.** The stretch the viewer experiences as one unit, 5–10 seconds when the model allows it. A clip shorter than 5 seconds is one block. Do not pad it to 5 seconds (`universal-rules.md` U10). A 30-second generation holds several blocks. A **beat** (`dramaturgy.md` §10) is the dramatic step (Hook, Pressure, Crack) and is not always 5–10 seconds — do not swap the words.
+- **Shot.** One camera setup. In a cut piece, cuts bound it. In a one-take the generation is one shot, and the blocks are times inside it.
 - **Clip.** One generation. A clip can contain one block or several.
 - **What the block gives.** The one thing the viewer gets from that block: either a practical value (they can do or understand something they could not a block ago) or an emotion. One per block. In the checks below, **gift** is the short name for this column — the same object, not a second idea.
 - **Non-progressive.** Viewer state and story state at the end of a shot or a block are the same as at the start. The test is the pair of states, not the function tag.
 - **Peak.** The single strongest moment, designated on purpose.
-- **Final image.** The end. The frame the viewer leaves with (`universal-rules.md` U11). Peak-end means both frames are chosen. They are not the same slot.
+- **Final image.** The end. The frame the viewer leaves with (`universal-rules.md` U11). Peak-end means both are chosen. On Arc 3 they may be the same frame. The roles stay two: strongest moment, and the frame they leave with. On a middle clip the end frame is the handoff, not this piece-level final image.
 - **Diegetic.** Sound from the world of the scene. **Non-diegetic.** Score the characters do not hear.
 - **Stem.** One layer of the music that can enter or leave without replacing the whole cue.
 - **Hedonic.** Enjoyment of the picture and the sound themselves. **Eudaimonic.** Enjoyment of depth, a meaning the viewer can take personally.
@@ -74,7 +97,7 @@ Run all three. A piece can pass one and fail the piece.
 Write three sentences before the prompts.
 
 1. **Premise.** One sentence a newcomer could say back: what this piece is. A premise you cannot say in one sentence is not ready — write it before any shot.
-2. **Delivery.** The structure pays that sentence off. A promise of a method ends with the method done. A promise of a reveal ends with the reveal. A structure that spends its time beside the premise fails here.
+2. **Delivery.** The structure pays that sentence off in the shape of the chosen arc. A promise of a method ends with the method done. A promise of a reveal ends with the reveal. Arc 5 pays by leaving the question visible, not by answering it. A structure that spends its time beside the premise fails here.
 3. **Why this is here.** For every shot and every block, the viewer can feel why it exists without a caption. A shot you can justify only by explaining it to yourself fails here.
 
 The mechanical failure feels like confusion, not boredom. The viewer is still watching and no longer knows what the piece is doing. That is a leave.
@@ -84,6 +107,12 @@ The mechanical failure feels like confusion, not boredom. The viewer is still wa
 Divide the runtime into blocks of 5–10 seconds. On each block write **what the block gives**: one practical value or one emotion, not a paragraph.
 
 Two blocks that give the same thing, or feel the same, are waste. Cut one, or change one until the gift is different. "Both are tense" is the same gift. "The first is the sour cup; the second is the move that fixes it" is two gifts.
+
+Three forms keep a repeated gift. They are listed in the subordination table, and cutting them is the failure.
+
+- Arc 3 residue blocks share the residue. They are about the instant. A residue block about something else goes.
+- Pattern 6 repeats the gesture, including from a new angle, on the way to the transformation. A new angle that is not on the way to that transformation, and does not change the fact, goes.
+- A race object repeated at rising intensity stays (`race-and-speed.md`: calm, then strained, then violent; one hero object three times, each pass higher). The same intensity twice goes.
 
 This is the column `What the block gives` on storyboard format C. Rows that sit inside one block repeat the cell. A new synonym on every row, written so the column looks busy, is the same gift in disguise — rewrite it until two neighbouring cells are actually different.
 
@@ -108,10 +137,10 @@ A cell in that table with no visible answer: rewrite until the camera can show i
 
 The picture carries the information. A voiceover or a caption that explains a frame the picture already failed to show is the failure. Four places it shows up, each with a duration you write into the timestamp.
 
-- **Location.** The first view of a new place is readable for at least 2 seconds: hero, threat, and exit (`dramaturgy.md` §8). A whip through a room is not a location. In a one-take that hold is the opening of the same shot, not a cut. Once the place is known, do not re-establish it.
-- **Camera.** One motivated move per shot (`universal-rules.md` U5, `dramaturgy.md` §7). A run of moves that never lands, each justified on its own, still reads as rushed. Land.
-- **Inserts and B-roll.** Every insert adds a fact the wider shot does not hold. A second angle of the same unchanged object illustrates the noun. Cut it. Generic hands-and-material under a line about "craft" is that failure.
-- **Animated explanations.** A diagram, a step, a graphic, a labeled prop stays up for the full time a viewer needs to read the step. Write that hold in seconds. Under 1 second the graphic is a flash — hold it or cut it. Generators render type unreliably: prefer a physical prop the camera can read (a card, a screen, a mark on the object). When the model file has a text syntax, use that syntax; the retention rule is the hold, not a new text system.
+- **Location.** The first view of a new place is readable for at least 2 seconds. A whip through a room is not a location. When the piece has a threat — Arc 4, a chase, a race — that view also reads hero, threat, and exit (`dramaturgy.md` §8). When it does not, do not invent a threat. In a one-take the hold is the opening of the same shot. Once the place is known, do not re-establish it.
+- **Camera.** One motivated move per shot (`universal-rules.md` U5, `dramaturgy.md` §7). The viewer can read the frame at the peak and at the final image. In a one-take the path does not stop between them, and it does not motivate a cut (`seedance-25.md` §17).
+- **Inserts and B-roll.** Every insert adds a fact the wider shot does not hold. A second angle of the same unchanged object illustrates the noun. Cut it. The repeats the subordination table keeps — pattern 6's new angle on the way to the transformation, a race insert whose caption or intensity changed — stay. Generic hands-and-material under a line about "craft" is the failure.
+- **Animated explanations.** A diagram, a step, or a labeled prop the viewer must read stays up for the full time the step takes to read. Write that hold in seconds. Under 1 second a readable graphic is a flash — hold it or cut it. On Seedance 2.5 that hold is at least 3 seconds (`seedance-25.md` §6). A rhythm-ladder insert — a hand, a texture, a bulb — keeps the short duration in `dramaturgy.md` §10 and §12. Do not stretch it to meet the graphic floor. When the brief or the model file bans on-screen text, the explanation is a prop, not type. Prefer the prop even when type is allowed: generators render type unreliably. When the model file has a text syntax and the brief asks for type, use that syntax. The retention rule is the hold, not a new text system.
 
 A visual the viewer cannot parse in the time on screen is a leave, however detailed the prompt.
 
@@ -121,9 +150,9 @@ One line of "ambient, SFX, music texture" copied across the piece is a looping b
 
 Each block gets all four, written in the syntax the model file already uses (Seedance 2.5: music in `( )`, effects in `< >`, `seedance-25.md` §4; Veo: `Audio:` and `SFX:`; Kling: the audio sentence in the body, and when that model's file says audio is not generated, the arc still goes on the storyboard — a silent generator is not a reason to drop the design).
 
-1. **Intended feeling.** One feeling for this block, matching what the block gives. The neighbour's feeling is different.
-2. **Diegetic or non-diegetic.** Label the block. A block with no label gets a bed the model invents.
-3. **SFX density.** At least one discrete sound event (a clink, a word, a hit, a breath) or a silence you named as the event. A block whose only audio is a music bed has no event.
+1. **Intended feeling.** One feeling for this block, matching what the block gives. The neighbour's feeling is different, except where the subordination table says the feeling holds: Arc 3 residue, a race cluster escalating inside one rising pressure, pattern 6. The ear still changes on those. The one named silence before the impact is itself the change. A second silence that copies it fails.
+2. **Diegetic or non-diegetic.** Label the block diegetic, non-diegetic, or both. An unlabeled block is where a model lays a score nobody asked for. A no-music piece is labeled diegetic.
+3. **SFX density.** At least one discrete sound event (a clink, a hit, a breath, the machine) or a silence you named as the event. A block whose only audio is a music bed has no event. When the brief is no dialogue, the event is not a spoken line.
 4. **A change at the boundary.** The ear is different across the boundary. The same sentence on every clip is the loop. Models have no memory between generations (`universal-rules.md` U7): write the change inside the clip itself, not "continues from the previous clip."
 
 - The block has music. One stem enters or one stem leaves. "A single piano note enters; there is no guitar."
@@ -152,7 +181,7 @@ The niche is the audience the brief names. When the brief names nobody, the nich
 Cut two kinds of material.
 
 - **Off-topic.** It does not serve the premise sentence from §4. A charming shot that the premise does not need is off-topic.
-- **Insider knowledge.** A proper noun, a jargon word, a local habit, a unit, or a shared value the viewer must already hold in order to know what happened.
+- **Insider knowledge.** A proper noun, a jargon word, a local habit, a unit, or a shared value the viewer must already hold in order to know what happened. The subject the brief named stays. Vocabulary the chosen genre file requires stays, shown in the picture — race captions, the tree, the slick (`race-and-speed.md`). A word that file does not require, and that a newcomer in the niche cannot see, goes.
 
 For each marked item, do one of these: show the fact in the picture so the word is unnecessary, or cut the item. Then read the piece again and check the particular is still there — the specific object, place, or stake. If the particular is gone, the filter ate the interesting part. Put it back as a visible fact.
 
@@ -172,13 +201,13 @@ Keep the chip in the mug, the swell, the wince. Those are the interesting part. 
 
 Two cuts, both required.
 
-**Implied repetition.** Different shots that say the same thing. Three angles of an unread message that all show the same unread message. A B-roll sentence that restates the line just spoken. Cut until each shot adds a fact.
+**Implied repetition.** Different shots that say the same thing. Three angles of an unread message that all show the same unread message. A B-roll sentence that restates the line just spoken. Cut until each shot adds a fact. The repeats in the subordination table stay. Repeating the identity and continuity block on every clip (`universal-rules.md` U7) is not this. Leave it.
 
 **Non-progressive test.** For every shot and every block, write the viewer state and the story state at the first frame and at the last frame. Both unchanged: cut the shot or the block. A function tag does not save it.
 
-A repeated gesture that grows — larger, closer, or newly contradicted — is progressive. Pattern 6 in `patterns-and-genres.md` §1 (the music-video loop) stays when the repetition changes scale or meaning. The same gesture delivering the same fact goes. The predicate is the state pair, not the genre label.
+A hold the piece already chose is not unchanged-and-empty. The Arc 3 residue holds the state the peak just created. The pause before the impact (`dramaturgy.md` §12) holds the breath. Those stay. A second hold that repeats a hold already given goes. Pattern 6 and a race repeat at rising intensity stay, as in the subordination table. The same gesture at the same intensity, delivering the same fact, goes.
 
-When the brief is one continuous shot, an unchanged state pair is rewritten inside that shot. Adding a cut to pass the test breaks the one-take (`seedance-25.md` §17).
+When the brief is one continuous shot, an unchanged state pair is rewritten inside that shot. Adding a cut to pass the test breaks the one-take (`seedance-25.md` §17). When the brief asked for cuts, a one-take is still the failure in `fixes-and-skeletons.md` §2.
 
 On a single clip of 15 seconds or under, this test is the one SKILL.md Step 5 runs without this file. On a longer piece, run it on shots and on blocks.
 
@@ -186,8 +215,8 @@ On a single clip of 15 seconds or under, this test is the one SKILL.md Step 5 ru
 
 Every piece carries both. Name each in one sentence before the prompts exist. A sentence you cannot write means that enjoyment is missing, and the leave is already placed.
 
-- **Hedonic.** What the viewer enjoys in the picture and the sound themselves, with the sound down or the picture covered — each channel still holds. Name the physical facts (the fluorescent buzz, the glass, the one note). "It looks cinematic" is empty. Replace it with the fact.
-- **Eudaimonic.** What the viewer can take personally. A situation they recognize as theirs, a cost, a meaning that outlasts the shot. "It is inspiring" is empty. Name the life situation.
+- **Hedonic.** What the viewer enjoys in the picture and the sound themselves. Name the physical facts. "It looks cinematic" is empty. Replace it with the fact. On a no-music piece the sound fact is the diegetic layer or the named silence, not a score you add to fill the sentence. When the model file says audio is not generated, the sentence is what the edit will lay. Do not write music into that prompt.
+- **Eudaimonic.** What the viewer can take personally. A situation they recognize as theirs, a cost, a meaning that outlasts the shot. "It is inspiring" is empty. Name the life situation. On a mechanism piece (`race-and-speed.md`, no face, the machine talks) the sentence is the stake of the machine — will it fire, will it hold — not a personal backstory and not a face.
 
 On a 6-second product clip the eudaimonic sentence can be small ("this is my morning") and the hedonic sentence carries the load. Both sentences still exist. A piece with only one of them loses the viewers who came for the other, and they are in the same niche.
 
@@ -196,7 +225,7 @@ On a 6-second product clip the eudaimonic sentence can be small ("this is my mor
 Peak-end is two designated frames.
 
 - **Peak.** The strongest moment. Place it on the Impact (`dramaturgy.md` §10). Name it as a time. In a piece that cuts, that time is its own shot. In a one-take — the user asked for one continuous shot, or the model file's one-take fix is in force (`seedance-25.md` §17) — that time sits inside the continuous shot. Do not add a cut to separate the peak from the final image.
-- **Final image.** The end, already required by `universal-rules.md` U11. It is a landing you chose. The last frame of a duration that simply ran out is not a final image — redesign the landing. On a one-take, redesign the end of the same shot.
+- **Final image.** The end of the piece, already required by `universal-rules.md` U11. It is a landing you chose. The last frame of a duration that simply ran out is not a final image — redesign the landing. On a one-take, redesign the end of the same shot. On a clip that is not the last, U11 still wants a designed end frame, and that frame is the handoff into the next clip (`patterns-and-genres.md` §3). Do not turn a handoff into a second climax. The piece's final image is the last clip's.
 
 On Arc 3 (`patterns-and-genres.md` §4) the peak is that one instant, and the final image is the residue after it. They may be the same frame. When they are, write "peak and final image are the same frame" and name the arc. On every other arc they are different frames, which on a one-take means two times in one shot.
 
@@ -210,14 +239,14 @@ A single clip of 15 seconds or under still designates both. That designation liv
 
 Run this on any deliverable that loaded this file. Fix a failed row before the prompt goes out. The checklist sits here, at the moment of sending, because a checklist parked only in the introduction gets skipped once the prompts exist.
 
-- [ ] **Premise** is one sentence, and the structure pays that sentence off.
+- [ ] **Premise** is one sentence, and the structure pays that sentence off in the shape of the chosen arc. Arc 5 pays by leaving the question visible.
 - [ ] **Every block** has a reason the viewer can feel without a caption.
-- [ ] **What the block gives** is written once per 5–10 second block, value or emotion, and no two neighbours match.
+- [ ] **What the block gives** is written once per block, value or emotion. Neighbours that match are waste, except a repeat the subordination table keeps (Arc 3 residue, pattern 6, a race repeat at rising intensity). A clip shorter than 5 seconds is one block and is not padded.
 - [ ] **Narrative matches the chosen arc** (`patterns-and-genres.md` §4, the table in §4 above). Arcs 1 and 4: each scene changes what happens next, the piece builds to something named, and the protagonist — or the viewer's understanding, when there is no person — is different at the final image. Arc 2: the turn recontextualizes the opening, with no invented opponent. Arc 3: context, one peak, residue, and no manufactured next step. Arc 5: the chain is there and the final image is the question left standing.
-- [ ] **Location** first-views hold at least 2 seconds and read; **inserts** add a fact; **graphics** have a hold of at least 1 second, long enough to read the step.
+- [ ] **Location** first-views hold at least 2 seconds and read. Hero, threat, and exit are named when the piece has a threat. **Inserts** add a fact, except a repeat the subordination table keeps. A **graphic the viewer must read** holds long enough to read — at least 1 second, and at least 3 seconds on Seedance 2.5. Rhythm-ladder inserts stay short. Banned on-screen text stays a prop.
 - [ ] **Sound arc** is written per block: feeling, diegetic or non-diegetic, one discrete event or a named silence, and a change at each boundary. The change is a stem in or out when the block has music. When the piece has no music, the change is a diegetic layer in or out, or a named silence that replaces the previous event. The same sentence is not copied across blocks, and a score is not added to create a stem.
 - [ ] **Wide-appeal filter** has been run: nothing off-topic, nothing that needs a glossary, the particular still present.
-- [ ] **Implied repetitions** are cut. **Non-progressive** shots and blocks are cut (state pair written, not assumed).
+- [ ] **Implied repetitions** are cut, except the repeats and the continuity block named in the subordination table. **Non-progressive** shots and blocks are cut (state pair written, not assumed), except a hold the arc or the rhythm ladder already named. A one-take is rewritten inside the shot, not cut apart. A one-take the brief did not ask for is still fixed as in `fixes-and-skeletons.md` §2.
 - [ ] **Hedonic** sentence and **eudaimonic** sentence both exist, each with a concrete fact.
 - [ ] **Peak** is named. **Final image** is named. Neither is the leftover last frame.
 

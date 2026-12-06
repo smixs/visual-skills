@@ -39,7 +39,7 @@ Rhythm. [pace logic. slow build, rapid montage, still + sudden burst]
 Camera language. [dominant grammar. handheld intimacy, locked precision, gliding observer]
 Lighting. [dominant source and direction]
 Sound. [One clip, 15s or under: texture, ambient layers, music role, one silence. More than one block: the sound arc from retention.md §6 — per block, the feeling, diegetic or non-diegetic, one event or a named silence, and the boundary change (a stem if there is music, a diegetic layer if there is none). One texture for the whole piece is a looping bed. Do not add a score to a no-music piece.]
-What each block gives. [When the piece is more than one clip or longer than 15s: one practical value or one emotion per 5–10s block. Two blocks with the same line are waste. Method: retention.md §4.]
+What each block gives. [When the piece is more than one clip or longer than 15s: one practical value or one emotion per block. Two blocks with the same line are waste, except a repeat retention.md keeps (Arc 3 residue, pattern 6, a race repeat at rising intensity). Method: retention.md subordination and §4.]
 Peak. [the strongest moment, one sentence. Peak-end pairs this with the ending image. On one clip of 15s or under this is the Step 5 test; on a longer piece it is retention.md §10.]
 Ending image. [final frame in one sentence]
 ```
