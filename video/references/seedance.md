@@ -134,9 +134,11 @@ Use this for any dramatic piece, multi-shot ad, music-video segment, or characte
     feeling, diegetic or non-diegetic, one discrete SFX or a named silence, and
     what changes at the boundary — a stem in or out when there is music, a
     diegetic layer in or out when the piece has no music. Write the change
-    inside this clip. The same sentence on every block is a looping bed.
-    When the brief names one uninterrupted bed, repeat that bed. Do not add
-    a stem or an event at the boundary.>
+    inside this clip. The same sentence on every block is a looping bed,
+    except when the brief names one uninterrupted bed or the brief is fully
+    silent: that one sound sentence is every block, with no event inside a
+    block and no change at the boundary. The same sentence is then the brief.
+    Any other brief keeps the boundary change above.>
 
 [8] Shot-by-shot timeline.
     Shot 1, 0.0–X.X sec: <framing, lens, camera move, action, environment detail,
@@ -401,7 +403,7 @@ Camera. Shot 1. [framing, lens, movement]. Cut to. Shot 2. [framing, lens, movem
 Environment. [location, time of day, props, weather].
 Lighting. [dominant source, direction, quality, color].
 Style. [realism level, genre reference, palette].
-Audio. [One clip, 15s or under: ambient, SFX, silence moments. This clip is one of several, or the generation is longer than 15s: the sound arc from retention.md §6 — feeling, contrast, diegetic or non-diegetic, one event or a named silence, and a boundary change (a stem if there is music, a diegetic layer if there is none). Not one texture line copied across blocks. When the brief names one uninterrupted bed, repeat that bed. Do not add a stem or an event at the boundary.] (1.5+ only)
+Audio. [One clip, 15s or under: ambient, SFX, silence moments. This clip is one of several, or the generation is longer than 15s: the sound arc from retention.md §6 — feeling, contrast, diegetic or non-diegetic, one event or a named silence, and a boundary change (a stem if there is music, a diegetic layer if there is none). Not one texture line copied across blocks. Only when the brief names one uninterrupted bed, or the brief is fully silent: that one sound sentence is every block, with no event inside a block and no change at the boundary. The same sentence is then the brief, not a looping bed. Any other brief keeps the boundary change above.] (1.5+ only)
 Continuity. [what must remain constant across shots].
 
 --resolution 1080p --duration 5 --camerafixed false
