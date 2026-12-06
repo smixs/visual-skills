@@ -169,7 +169,7 @@ Camera. Shot 1. [framing, lens, movement]. Cut to. Shot 2. [framing, lens, movem
 Environment. [location, time, props].
 Lighting. [source, direction, quality, color].
 Style. [realism level, genre reference].
-Audio. [One clip, 15s or under: ambient, SFX, one silence. This clip is one of several, or the generation is longer than 15s: this block's row of the sound arc in retention.md §6 — feeling, diegetic or non-diegetic, one event or a named silence, and a boundary change (a stem if there is music, a diegetic layer if there is none). Not one texture line copied across blocks.] (1.5+ only)
+Audio. [One clip, 15s or under: ambient, SFX, one silence. This clip is one of several, or the generation is longer than 15s: this block's row of the sound arc in retention.md §6 — feeling, diegetic or non-diegetic, one event or a named silence, and a boundary change (a stem if there is music, a diegetic layer if there is none). Not one texture line copied across blocks. When the brief names one uninterrupted bed, repeat that bed. Do not add a stem or an event at the boundary.] (1.5+ only)
 Continuity. [what must remain constant].
 
 --resolution 1080p --duration 5 --camerafixed false
@@ -179,7 +179,7 @@ Continuity. [what must remain constant].
 
 ```text
 [Subject with identity anchor]. [Subject movement]. Scene. [3-5 environment elements]. Camera. [one movement + lens]. Lighting. [source + quality]. Atmosphere. [mood].
-Audio. [One clip, 15s or under: ambient, the SFX of the action, music or a named silence. This clip is one of several, or the generation is longer than 15s: this block's row of the sound arc in retention.md §6, including the boundary change — a stem if there is music, a diegetic layer if there is none.]
+Audio. [One clip, 15s or under: ambient, the SFX of the action, music or a named silence. This clip is one of several, or the generation is longer than 15s: this block's row of the sound arc in retention.md §6, including the boundary change — a stem if there is music, a diegetic layer if there is none. When the brief names one uninterrupted bed, repeat that bed. Do not add a stem or an event at the boundary.]
 
 Negative field. blurry, distorted hands, extra fingers, melted face, watermark, subtitles, jitter.
 ```
@@ -197,7 +197,7 @@ Negative field. blurry, distorted hands, melted face, jitter.
 ```text
 [Subject performing action] in [environment]. [Camera framing + lens + movement]. [Lighting direction + color]. [Style + mood + palette].
 
-Audio: [One clip, 15s or under: ambient, the SFX that mark the action, one music texture or a named silence. This clip is one block of a longer piece: the sound-arc row from retention.md §6, with the boundary change written inside this clip — a stem if there is music, a diegetic layer if there is none.]
+Audio: [One clip, 15s or under: ambient, the SFX that mark the action, one music texture or a named silence. This clip is one block of a longer piece: the sound-arc row from retention.md §6, with the boundary change written inside this clip — a stem if there is music, a diegetic layer if there is none. When the brief names one uninterrupted bed, repeat that bed. Do not add a stem or an event at the boundary.]
 Says: [character] says, "[dialogue, max 8s of speech]."
 SFX: [punctual sound events].
 
@@ -290,7 +290,7 @@ For concept stage before any prompt is written.
 - Rhythm (pace logic)
 - Camera language (dominant grammar)
 - Lighting (dominant source)
-- Sound (one clip of 15s or under: texture, ambient, silence. Beyond that: the sound arc from `retention.md` §6, one row per block — a boundary change, not one texture for the piece. No music stays no music.)
+- Sound (one clip of 15s or under: texture, ambient, silence. Beyond that: the sound arc from `retention.md` §6, one row per block — a boundary change, not one texture for the piece. No music stays no music. A brief that names one uninterrupted bed repeats that bed.)
 - What each block gives (when the piece is more than one clip or longer than 15s: one value or one emotion per 5–10s block)
 - Peak (the strongest moment, one sentence)
 - Ending image (final frame)
