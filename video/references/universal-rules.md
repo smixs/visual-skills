@@ -149,6 +149,8 @@ Every clip needs a clear final frame. The model uses the ending as emotional des
 
 The final image is also one of the five anchors (see `dramaturgy.md` §13). Naming it is non-negotiable.
 
+The final image is the end. Name the peak — the one strongest moment — and write both. They are different moments, except on Arc 3 (`patterns-and-genres.md` §4), where they may be the same frame: write that they are the same frame and name the arc. When the brief cuts and the two moments differ, the peak is its own shot. When the brief is one continuous shot (`seedance-25.md` §17, or the user asked for a one-take), the peak is a time inside that shot. Do not add a cut to separate the peak from the final image, and do not split an Arc 3 frame in two to satisfy this rule. On a single clip of 15 seconds or under, those two names are the peak-end test in SKILL.md Step 5. On anything longer, or on more than one clip, the peak, the end, and the rest of the viewer pass are `retention.md`. A last frame that exists because the duration ran out is not a final image. On a clip that is not the last, this frame is the handoff into the next clip, not a second climax.
+
 ## 13. U12. The three-detail check (audit before sending)
 
 Before returning the final prompt to the user, audit every shot. Each shot must carry at least one of each:

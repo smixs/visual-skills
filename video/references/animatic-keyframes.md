@@ -2,7 +2,7 @@
 
 This is the still-panel layer. A storyboard keyframe is not a frame grab of footage — it is a single drawn image that must carry one story-beat with **no motion and (usually) no face**. The animatic hangs off these panels. A panel that only looks good is wallpaper; a panel must report its story function, its drama, and the motion it cannot show, all frozen.
 
-This file converts a beat sheet / treatment into **opornye kadry**, then into image-generation prompts. It sits on top of `dramaturgy.md` (§2 Details Law, §10 three-layer method, §11 shot card, §12 rhythm ladder, §15 check) and `universal-rules.md` (U1 skeleton, U11 final image). Pairs with `camera-lighting-vocabulary.md` for framing/lens/light tokens, `role-modes.md` §4 for the function taxonomy, `patterns-and-genres.md` (Action genre, Escalation pattern) for the spatial-clarity spine, and `seedance.md` / `kling.md` / `veo.md` to animate each locked frame. Output stays compatible with Storyboard format C: `Time | Shot | Function | Action | Camera | Light | Sound | Emotion`.
+This file converts a beat sheet / treatment into **opornye kadry**, then into image-generation prompts. It sits on top of `dramaturgy.md` (§2 Details Law, §10 three-layer method, §11 shot card, §12 rhythm ladder, §15 check) and `universal-rules.md` (U1 skeleton, U11 final image). Pairs with `camera-lighting-vocabulary.md` for framing/lens/light tokens, `role-modes.md` §4 for the function taxonomy, `patterns-and-genres.md` (Action genre, Escalation pattern) for the spatial-clarity spine, and `seedance.md` / `kling.md` / `veo.md` to animate each locked frame. Output stays compatible with Storyboard format C: `Time | Shot | Function | Action | Camera | Light | Sound | Emotion | What the block gives`. On a board of 15 seconds or under, `What the block gives` is that one clip's gift. On a longer board, one cell per 5–10 second block, repeated on the rows inside it (`retention.md` §4).
 
 The running brief through every example below: drag/drift race spot, cold combative palette (steel blue, cyan, magenta, mercury-white; **red and green as accents only**; amber only as the start-tree's alien pulse or a toxic spill), faces absent or unusably fragmented. Swap subject as the task demands — the method holds.
 
@@ -189,7 +189,7 @@ Cross-link the vocabulary file for every framing/lens/light token. Then **the ke
 
 ## 8. Worked keyframe board for a 30s race spot
 
-A Sportsman-tree drag run, cold palette, no faces — ~13 panels using the card. This is the deliverable template the user fills: each row is a compressed keyframe card, format-C compatible (`Time | Shot | Function | Action | Camera | Light | Sound | Emotion`). Cut length collapses toward the green, holds on the wrinkle, then accelerates to the finish.
+A Sportsman-tree drag run, cold palette, no faces — ~13 panels using the card. This is the deliverable template the user fills: each row is a compressed keyframe card, format-C compatible (`Time | Shot | Function | Action | Camera | Light | Sound | Emotion | What the block gives`). The race columns below stay the specialist compression; the block column for this 30-second board is collapsed under the table so the race fields remain readable. Cut length collapses toward the green, holds on the wrinkle, then accelerates to the finish.
 
 | Time | Shot (anchor) | Function | Action (state-change + motion-as-still) | Camera (implied move) | Light (cold) | Sound | Emotion-via-object |
 |---|---|---|---|---|---|---|---|
@@ -206,6 +206,18 @@ A Sportsman-tree drag run, cold palette, no faces — ~13 panels using the card.
 | 18.5–22.5 | Joust / parallel pass | Power | Rival closes head-on, offset; cone huge-blurred on the opposite edge | chase tracking + joust (closing) | streaked roadside lights, red tail accent | engine duel, doppler swell | rivalry |
 | 22.5–26.5 | Finish | Impact | Slicks blown-up and distorted, two cars inches apart across the line | slight high, finish-cam | cold-white finish pool | sound peak → cut | margin |
 | 26.5–30.0 | Hand unclenches / chute | Aftermath / Exit | Fingers release the wheel; chute bloomed, smoke drifting through a beam | ECU then rear wide (settling) | single cold rim, residue haze | hard cut to silence, one breath | consequence / release |
+
+What each block gives on this 30-second board (one cell per block, `retention.md` §4). On this board the neighbours differ because the intensity rises. The three amber panels stay: each new bulb is a higher state, which is the rising repeat `race-and-speed.md` keeps, not a violation of the non-progressive test. A second panel at the same intensity would go. Peak: the launch bang at 10.3, a moment inside the cut. Final image: the hand unclenching in the chute, not the finish line. A one-take version of this spot would put that peak and that final image at two times in the same shot, and would stay no-music (`race-and-speed.md`, the machine talks).
+
+| Block | What the block gives |
+|---|---|
+| 0–5s | The car is loaded and not yet released. Emotion. |
+| 5–10s | Commitment, in silence. Emotion. |
+| 10–15s | The launch is real: the tyre hooks. Emotion. |
+| 15–22s | The rival is closing. Emotion. |
+| 22–30s | What the margin cost. Emotion. |
+
+Sound already moves: idle, tyre scream, designed silence, the bang, the duel, a hard cut to one breath. That is an arc. One guitar bed under all five blocks would fail `retention.md` §6.
 
 Notes on the board: the 9.5–10.3 held panel is the single most-held still — the pause that triggers the bang. The launch is *not* one hero frame; in a fuller cut, fan 10.3–11.6 into a 6-9 panel micro-burst (§3) — that expansion is what carries the 13 compressed rows up to the ~18-26 panel count of §3. The wrinkle is the one place time expands inside the loud section. No two bang-clusters touch; every burst is separated by a held quiet panel. End on consequence, held ~2s — the vacuum is the punctuation.
 
@@ -226,8 +238,9 @@ Run before every panel ships. Drop the panel if it fails.
 - [ ] **No face**, or a face fragmented past usefulness (silhouette / reflection only).
 - [ ] **Sound cell filled** even though the panel is a still — what audio underlies the held frame, where the cut bites (`dramaturgy.md` §11).
 - [ ] **Earns its density slot** — a held beat gets one panel, a bang gets a burst; the board reads as an accelerating tachometer on mute (§3).
+- [ ] **Block gift** — when the board is more than one clip, or longer than 15 seconds, load `retention.md` and give each block a cell. Neighbouring blocks differ, except a repeat that file keeps (Arc 3 residue, pattern 6, a rising race repeat, a repeat the brief named). A single clip of 15 seconds or under writes the one gift once, plus the peak and the final image. The peak and the final image are not required to sit next to each other in time.
 
-If a panel survives all ten, it is an *opornyi kadr*, not wallpaper. Hand it to `seedance.md` / `kling.md` / `veo.md` as the locked first frame.
+If a panel survives the list, it is an *opornyi kadr*, not wallpaper. Hand it to `seedance.md` / `kling.md` / `veo.md` as the locked first frame.
 
 ---
 

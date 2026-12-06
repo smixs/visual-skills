@@ -190,6 +190,10 @@ When moving from clip N to clip N+1, the first beat of the new clip should match
 
 Example. Clip 1 ends on him reaching into the fridge. Clip 2 opens on his hand inside the fridge at the same height and light.
 
+### Retention before the split
+
+Before locking the clip count, run `retention.md`. It grades the arc you chose here. It does not replace it. A neighbouring pair with the same gift is waste except where that file's subordination table keeps the repeat: Arc 3 residue, pattern 6, a race repeat at rising intensity. A clip whose viewer-state and story-state do not change is cut, except a hold this arc or the rhythm ladder already named. Sound changes at the boundary in the shape the piece already has — a stem when there is music, a diegetic layer when there is none. One Seedance 2.5 generation longer than 15 seconds is still several blocks inside a single prompt. A one-take stays one shot.
+
 ---
 
 ## 4. Choosing the story arc

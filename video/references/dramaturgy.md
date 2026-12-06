@@ -355,6 +355,8 @@ Run this six-point check before returning the final prompt to the user.
 
 If any answer is no, fix before sending. Step 2 is the most violated.
 
+These six points score the shot. They do not score the piece. A shot can pass all six and still be where the viewer leaves, when the previous shot already put them in the same state and that sameness is not a hold the piece chose (Arc 3 residue, the pause before the impact). When the deliverable is more than one clip, or longer than 15 seconds, run the retention check as well — SKILL.md Step 5, method in `retention.md`. Retention adapts to the arc, the one-take, and the no-music choice. It does not replace them. On a single clip of 15 seconds or under, Step 5 runs the non-progressive test and peak-end without that file. The final image in point 6 is the end. The peak is a separate moment, except on Arc 3 where they may be the same frame. In a one-take a separate moment is a time inside the same shot.
+
 ---
 
 *Author: Serge Shima ([t.me/aimastersme](https://t.me/aimastersme) · [sergeshima.com](https://sergeshima.com) · [aimasters.me](https://aimasters.me)) · License: CC BY 4.0 — attribution required · Source: [smixs/visual-skills](https://github.com/smixs/visual-skills)*

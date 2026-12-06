@@ -229,7 +229,8 @@ Fix. Compress to the 50-100 word range. Or switch to JSON which handles length b
 ```text
 [Subject performing action] in [environment]. [Camera framing + lens + movement]. [Lighting direction + color temperature]. [Style + mood + palette].
 
-Audio: [ambient sounds, SFX, music texture].
+Audio: [One clip, 15s or under: ambient, the SFX that mark the action, one music texture or a named silence, the sound of the final image.]
+[This clip is one of several in a longer piece: this block's row of the sound arc in retention.md §6. Name the feeling, whether it is diegetic or non-diegetic, one discrete event or a named silence, and the boundary change — a stem in or out when there is music, a diegetic layer in or out when the piece has no music. Write the change inside this clip, not "continues from before." Do not copy one texture line across the piece, and do not add a score to create a stem. Only when the brief names one uninterrupted bed, or the brief is fully silent: that one sound sentence is every block, with no event inside a block and no change at the boundary. The same sentence is then the brief, not a looping bed. Any other brief keeps the boundary change above.]
 Says: [character] says, "[dialogue, max 8 seconds of speech]."
 SFX: [punctual sound events].
 
