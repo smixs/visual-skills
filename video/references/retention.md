@@ -13,10 +13,11 @@ When a row of this table and a check below disagree, the row wins. Retention sti
 | Already chosen | What retention does |
 |---|---|
 | An arc in `patterns-and-genres.md` §4 | Grades that arc. Arc 3 stays context, one instant, residue. Arc 5 stays an open question. Arc 2 stays a turn without an invented opponent. |
-| The brief asks for one continuous shot, or puts the peak and the final image at two times inside one shot | Those two times stay inside that shot. No cut is added between them (`seedance-25.md` §17). An accidental one-take when the brief asked for cuts is still the failure in `fixes-and-skeletons.md` §2. This row does not protect it. |
+| The brief asks for one continuous shot, or puts the peak and the final image inside one shot | Different moments stay two times inside that shot. No cut is added between them (`seedance-25.md` §17). On Arc 3, when they are the same frame, that one frame is both. Do not invent a second time. An accidental one-take when the brief asked for cuts is still the failure in `fixes-and-skeletons.md` §2. This row does not protect it. |
 | No music — the brief, `kling.md`, `seedance.md` "no music", or `race-and-speed.md` "let the machine talk" | The boundary change is diegetic. No score is added. |
 | No dialogue | The discrete sound event is not a spoken line. |
 | The brief is fully silent — no music, no dialogue, no diegetic events | The sound arc is that one silence. The change between blocks is in the picture. Do not add a clink, a room tone, or a score so a boundary has something to change. |
+| The brief names one uninterrupted bed — one continuous note, and no other audio | That bed stays for the whole piece. Do not add a stem change or a discrete event at each boundary. The change between blocks is in the picture. |
 | Pattern 6 (`patterns-and-genres.md` §1), or a race object repeated at rising intensity (`race-and-speed.md` §2 and §4) | The repeat stays. A repeat at the same intensity, delivering the same fact, goes. |
 | The brief names the repeat — a loop, monotony, the same shot twice, a return to the start | That repeat stays. Write that the brief asked for it. A repeat the brief did not name, at the same intensity, delivering the same fact, goes. |
 | The pause before the impact (`dramaturgy.md` §12), or the Arc 3 residue | The hold stays. A second hold that repeats a hold already given goes. |
@@ -158,11 +159,12 @@ Each block gets all four, written in the syntax the model file already uses (See
 3. **SFX density.** At least one discrete sound event (a clink, a hit, a breath, the machine) or a silence you named as the event. A block whose only audio is a music bed has no event. When the brief is no dialogue, the event is not a spoken line. When the brief is fully silent, this item is the one named silence for the piece. Do not add an event to satisfy it.
 4. **A change at the boundary.** The ear is different across the boundary. The same sentence on every clip is the loop. Models have no memory between generations (`universal-rules.md` U7): write the change inside the clip itself, not "continues from the previous clip."
 
-- The block has music. One stem enters or one stem leaves. "A single piano note enters; there is no guitar."
+- The block has music, and the brief did not name one uninterrupted bed. One stem enters or one stem leaves. "A single piano note enters; there is no guitar."
 - The piece has no music, and it is not fully silent. One diegetic layer enters or leaves: a new event, a layer of the room that drops out, or a named silence that replaces the previous event. Do not add a score so the boundary has a stem.
 - The brief is fully silent. The sound sentence is that silence on every block. The change between blocks is in the picture. Do not add a clink, a room tone, or a score.
+- The brief names one uninterrupted bed — one continuous note, and no other audio. That sentence is the bed on every block. Do not add a stem or a discrete event at a boundary. The change between blocks is in the picture.
 
-Contrast test: swap two neighbouring blocks' sound descriptions. If nothing breaks, there is no contrast. Rewrite the boundary. A fully silent brief fails the swap on purpose. Do not add a sound to make the swap break.
+Contrast test: swap two neighbouring blocks' sound descriptions. If nothing breaks, there is no contrast. Rewrite the boundary. A fully silent brief, and a brief that named one uninterrupted bed, fail the swap on purpose. Do not add a sound to make the swap break.
 
 Designed silence is a choice and a good one before an impact (`dramaturgy.md` §12). Unspecified quiet is under-stimulation. Name which one you wrote.
 
@@ -228,10 +230,10 @@ On a 6-second product clip the eudaimonic sentence can be small ("this is my mor
 
 Peak-end is two designated frames.
 
-- **Peak.** The strongest moment. Place it on the Impact (`dramaturgy.md` §10). Name it as a time. When the brief puts that time and the final image inside one shot — the piece is a one-take, or one continuous shot holds both — they stay two times in that shot. Do not add a cut between them (`seedance-25.md` §17). When they sit in different shots, the peak is its own shot. They are not required to sit next to each other in time.
+- **Peak.** The strongest moment. Place it on the Impact (`dramaturgy.md` §10). Name it as a time. On Arc 3 the peak and the final image may be the same frame, including inside a one-take: write "peak and final image are the same frame" and name the arc. Do not invent a second time in the shot to separate them. When they are different moments inside one shot — the piece is a one-take, or one continuous shot holds both — they stay two times in that shot. Do not add a cut between them (`seedance-25.md` §17). When they sit in different shots, the peak is its own shot. They are not required to sit next to each other in time.
 - **Final image.** The end of the piece, already required by `universal-rules.md` U11. It is a landing you chose. The last frame of a duration that simply ran out is not a final image — redesign the landing. On a one-take, redesign the end of the same shot. On a clip that is not the last, U11 still wants a designed end frame, and that frame is the handoff into the next clip (`patterns-and-genres.md` §3). Do not turn a handoff into a second climax. The piece's final image is the last clip's.
 
-On Arc 3 (`patterns-and-genres.md` §4) the peak is that one instant, and the final image is the residue after it. They may be the same frame. When they are, write "peak and final image are the same frame" and name the arc. On every other arc they are different frames, which on a one-take means two times in one shot.
+On Arc 3 (`patterns-and-genres.md` §4) the peak is that one instant, and the final image is the residue after it. They may be the same frame, including when the piece is a one-take. When they are, that one frame is both. On every other arc they are different frames, which on a one-take means two times in one shot.
 
 Write both at the top of the storyboard, next to the five anchors. The peak moment receives the most concrete physical detail in the piece and the clearest sound change. The final image receives the landing, quieter or harder on purpose, not by leftover.
 
