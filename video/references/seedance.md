@@ -132,8 +132,9 @@ Use this for any dramatic piece, multi-shot ad, music-video segment, or characte
     This clip is one of several, or this generation is longer than 15s:
     <Sound arc from retention.md §6, not one texture line. Per 5–10s block: the
     feeling, diegetic or non-diegetic, one discrete SFX or a named silence, and
-    which stem enters or leaves at the boundary. Write the change inside this
-    clip. The same music sentence on every block is a looping bed.>
+    what changes at the boundary — a stem in or out when there is music, a
+    diegetic layer in or out when the piece has no music. Write the change
+    inside this clip. The same sentence on every block is a looping bed.>
 
 [8] Shot-by-shot timeline.
     Shot 1, 0.0–X.X sec: <framing, lens, camera move, action, environment detail,
@@ -398,7 +399,7 @@ Camera. Shot 1. [framing, lens, movement]. Cut to. Shot 2. [framing, lens, movem
 Environment. [location, time of day, props, weather].
 Lighting. [dominant source, direction, quality, color].
 Style. [realism level, genre reference, palette].
-Audio. [One clip, 15s or under: ambient, SFX, silence moments. This clip is one of several, or the generation is longer than 15s: the sound arc from retention.md §6 — feeling, contrast, diegetic or non-diegetic, one event or a named silence, stem in or out. Not one texture line copied across blocks.] (1.5+ only)
+Audio. [One clip, 15s or under: ambient, SFX, silence moments. This clip is one of several, or the generation is longer than 15s: the sound arc from retention.md §6 — feeling, contrast, diegetic or non-diegetic, one event or a named silence, and a boundary change (a stem if there is music, a diegetic layer if there is none). Not one texture line copied across blocks.] (1.5+ only)
 Continuity. [what must remain constant across shots].
 
 --resolution 1080p --duration 5 --camerafixed false

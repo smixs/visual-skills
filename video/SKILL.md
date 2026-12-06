@@ -85,8 +85,8 @@ Before returning anything, run the checks that match the piece. A shot can pass 
 
 On a single clip of 15 seconds or under, write both of these into the output:
 
-1. **Non-progressive test.** For each shot, write the viewer state and the story state at its first frame and at its last frame. Both unchanged: cut the shot. A three-jobs tag does not save it — two shots can both be tagged Pressure and leave the viewer in the same state. That stall is where a short clip dies.
-2. **Peak-end.** Name the peak (the one strongest moment) and the final image (the end, `universal-rules.md` U11). Write both. The final image is not a substitute for the peak: a clip with an ending and no strongest moment finishes flat.
+1. **Non-progressive test.** For each shot, write the viewer state and the story state at its first frame and at its last frame. Both unchanged: cut the shot. A three-jobs tag does not save it — two shots can both be tagged Pressure and leave the viewer in the same state. That stall is where a short clip dies. When the brief is one continuous shot, rewrite the action so the state changes inside it. Do not add a cut to pass the test.
+2. **Peak-end.** Name the peak (the one strongest moment) and the final image (the end, `universal-rules.md` U11). Write both. The final image is not a substitute for the peak: a clip with an ending and no strongest moment finishes flat. When the brief cuts, the peak is its own shot. When the brief is one continuous shot, the peak is a time inside that shot.
 
 If any check that applies fails, fix before sending. This is the step the user has had to enforce repeatedly. Skipping the sequence check because every shot "has a job" is the skip this step exists to catch.
 

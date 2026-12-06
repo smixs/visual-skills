@@ -149,7 +149,7 @@ Every clip needs a clear final frame. The model uses the ending as emotional des
 
 The final image is also one of the five anchors (see `dramaturgy.md` §13). Naming it is non-negotiable.
 
-The final image is the end. It is not the peak. Name the peak — the one strongest moment — as its own shot, and write both. On a single clip of 15 seconds or under, those two names are the peak-end test in SKILL.md Step 5. On anything longer, or on more than one clip, the peak, the end, and the rest of the viewer pass are `retention.md`. A last frame that exists because the duration ran out is not a final image.
+The final image is the end. It is not the peak. Name the peak — the one strongest moment — and write both. When the brief cuts, the peak is its own shot. When the brief is one continuous shot (`seedance-25.md` §17, or the user asked for a one-take), the peak is a time inside that shot. Do not add a cut to separate the peak from the final image. On a single clip of 15 seconds or under, those two names are the peak-end test in SKILL.md Step 5. On anything longer, or on more than one clip, the peak, the end, and the rest of the viewer pass are `retention.md`. A last frame that exists because the duration ran out is not a final image.
 
 ## 13. U12. The three-detail check (audit before sending)
 

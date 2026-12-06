@@ -57,7 +57,9 @@ The pass gets skipped by a reason that sounds like craft. Read the row before ac
 |---|---|
 | "Every shot has a job, so the piece holds." | Three jobs (`dramaturgy.md` §3) ask for a function tag. Two shots tagged Pressure can leave the viewer in the same state. The non-progressive test compares the state before and after. |
 | "The final image is the climax." | The final image is the end. The peak is the strongest moment. A piece with an end and no peak finishes flat; a piece with a peak and a leftover last frame ends on whatever the duration counter hit. |
-| "One music line unifies the piece." | Unity is the motif, one of the five anchors (`dramaturgy.md` §13). A bed that never changes is how the middle goes numb. Change a stem at the block boundary; keep the motif. |
+| "One music line unifies the piece." | Unity is the motif, one of the five anchors (`dramaturgy.md` §13). A bed that never changes is how the middle goes numb. Change what the ear hears at the boundary. A stem, when the block has music. A diegetic layer, when the piece has none. Keep the motif. |
+| "Arc 3 is a pile of moments, so it needs a plot." | Arc 3 is context, one instant, residue (`patterns-and-genres.md` §4). A caused next step is the fake obstacle that section tells you not to manufacture. |
+| "The peak has to be its own shot." | The peak is a moment. A cut piece gives it a shot. A one-take gives it a time inside the continuous shot (`seedance-25.md` §17). |
 | "It is one generation, so it is one block." | One generation longer than 15 seconds holds several blocks. Seedance 2.5 putting 30 seconds in one prompt does not collapse them into one experience. |
 | "The niche audience will get the reference." | A viewer inside the niche can still lack the glossary word. If they need the word to know what happened, show the fact or cut it. |
 | "The second angle is beautiful, so it stays." | A second shot that delivers the same fact is implied repetition. It stays only when the state changes. |
@@ -85,25 +87,28 @@ Two blocks that give the same thing, or feel the same, are waste. Cut one, or ch
 
 This is the column `What the block gives` on storyboard format C. Rows that sit inside one block repeat the cell. A new synonym on every row, written so the column looks busy, is the same gift in disguise — rewrite it until two neighbouring cells are actually different.
 
+On Arc 3 the block before the peak gives the context and the block after it gives the residue. Those are different gifts. Do not split the peak into caused steps to manufacture more of them.
+
 ### Narrative — it goes somewhere
 
-Three questions, each with a visible answer.
+The arc is already chosen (`patterns-and-genres.md` §4). This pass grades that arc. It does not replace it with a causal chain.
 
-1. **Does this scene change what happens next?** The next scene is caused by this one. A list of moments in the same situation fails.
-2. **Does the piece build to something bigger than any one scene?** Name the thing it builds to. It is larger than the best shot.
-3. **Does the protagonist develop?** By the final image they are different, in a way the camera can show.
+| Arc | A pass |
+|---|---|
+| 1 and 4 | Each scene changes what happens next. Name what the piece builds to. It is larger than the best shot. The protagonist — or the viewer's understanding, when there is no person — is different at the final image, in a way the camera can show. |
+| 2 | The turn recontextualizes the opening. The second half is not caused by the first. Do not invent an opponent so the chain looks causal. At the final image the viewer understands something they did not at the start. |
+| 3 | Context, then one peak, then residue. The residue is not a new plot step. Do not add a caused next scene, and do not build a second event past the peak. Context and residue are about that one instant. Blocks that are not about it are a pile of moments. |
+| 5 | The chain is there. The final image is the question left standing, made visible. A stop because the duration ran out is not an open end. |
 
-When the piece has no person who wants something (a product film, a landscape, a diagram), the thing that develops is the viewer's understanding or the object's situation. Do not invent a character to satisfy the question. When there is a person who wants something, that person develops — a product spot with a user still has a protagonist.
+When the piece has no person who wants something, the thing that develops on arcs 1, 2, 4, and 5 is the viewer's understanding or the object's situation. Do not invent a character. On Arc 3, do not invent a character and do not invent a development past the residue. When there is a person who wants something, on arcs 1, 2, 4, and 5 that person develops.
 
-A question with no visible answer: rewrite that scene until the camera can show the answer. Failing all three is a pile of random moments. Re-order or cut until the chain holds. Pick the story arc first when the shape is not settled (`patterns-and-genres.md` §4); this pass grades the arc, it does not choose it.
-
-An open end (Arc 5) still has a chain. The final image is the question left standing, made visible. A stop because the duration ran out is not an open end.
+A cell in that table with no visible answer: rewrite until the camera can show it. Pick the arc before this pass when the shape is not settled.
 
 ## 5. Visuals tell the story, and they are not rushed
 
 The picture carries the information. A voiceover or a caption that explains a frame the picture already failed to show is the failure. Four places it shows up, each with a duration you write into the timestamp.
 
-- **Location.** The first view of a new place includes one shot of at least 2 seconds in which the viewer can read hero, threat, and exit (`dramaturgy.md` §8). A whip through a room is not a location. Once the place is known, do not re-establish it.
+- **Location.** The first view of a new place is readable for at least 2 seconds: hero, threat, and exit (`dramaturgy.md` §8). A whip through a room is not a location. In a one-take that hold is the opening of the same shot, not a cut. Once the place is known, do not re-establish it.
 - **Camera.** One motivated move per shot (`universal-rules.md` U5, `dramaturgy.md` §7). A run of moves that never lands, each justified on its own, still reads as rushed. Land.
 - **Inserts and B-roll.** Every insert adds a fact the wider shot does not hold. A second angle of the same unchanged object illustrates the noun. Cut it. Generic hands-and-material under a line about "craft" is that failure.
 - **Animated explanations.** A diagram, a step, a graphic, a labeled prop stays up for the full time a viewer needs to read the step. Write that hold in seconds. Under 1 second the graphic is a flash — hold it or cut it. Generators render type unreliably: prefer a physical prop the camera can read (a card, a screen, a mark on the object). When the model file has a text syntax, use that syntax; the retention rule is the hold, not a new text system.
@@ -119,7 +124,10 @@ Each block gets all four, written in the syntax the model file already uses (See
 1. **Intended feeling.** One feeling for this block, matching what the block gives. The neighbour's feeling is different.
 2. **Diegetic or non-diegetic.** Label the block. A block with no label gets a bed the model invents.
 3. **SFX density.** At least one discrete sound event (a clink, a word, a hit, a breath) or a silence you named as the event. A block whose only audio is a music bed has no event.
-4. **A stem change at the boundary.** At each block boundary one stem enters or one stem leaves. The same music sentence on every clip is the loop. Models have no memory between generations (`universal-rules.md` U7): write the change inside the clip itself — "a single piano note enters; there is no guitar" — not "continues from the previous clip."
+4. **A change at the boundary.** The ear is different across the boundary. The same sentence on every clip is the loop. Models have no memory between generations (`universal-rules.md` U7): write the change inside the clip itself, not "continues from the previous clip."
+
+- The block has music. One stem enters or one stem leaves. "A single piano note enters; there is no guitar."
+- The piece has no music. The prompt says no music, or the model file is on its clean-audio path (`kling.md` no-music lines, `seedance.md` "no music"). One diegetic layer enters or leaves: a new event, a layer of the room that drops out, or a named silence that replaces the previous event. Do not add a score so the boundary has a stem.
 
 Contrast test: swap two neighbouring blocks' sound descriptions. If nothing breaks, there is no contrast. Rewrite the boundary.
 
@@ -158,7 +166,7 @@ Think across these, still inside the niche. A fail on any one is a cut or a rewr
 | Psychographic | Can someone who does not share the value still see what happened? | The scene only makes sense if the viewer already agrees. |
 | Cognitive | Can someone new to the niche follow with no glossary? | "Let it bloom on a V60" instead of grounds that swell and fall. |
 
-Keep the chip in the mug, the twenty seconds, the wince. Those are the interesting part. Cut the glossary.
+Keep the chip in the mug, the swell, the wince. Those are the interesting part. Cut the glossary.
 
 ## 8. Meaningful variety
 
@@ -169,6 +177,8 @@ Two cuts, both required.
 **Non-progressive test.** For every shot and every block, write the viewer state and the story state at the first frame and at the last frame. Both unchanged: cut the shot or the block. A function tag does not save it.
 
 A repeated gesture that grows — larger, closer, or newly contradicted — is progressive. Pattern 6 in `patterns-and-genres.md` §1 (the music-video loop) stays when the repetition changes scale or meaning. The same gesture delivering the same fact goes. The predicate is the state pair, not the genre label.
+
+When the brief is one continuous shot, an unchanged state pair is rewritten inside that shot. Adding a cut to pass the test breaks the one-take (`seedance-25.md` §17).
 
 On a single clip of 15 seconds or under, this test is the one SKILL.md Step 5 runs without this file. On a longer piece, run it on shots and on blocks.
 
@@ -185,10 +195,12 @@ On a 6-second product clip the eudaimonic sentence can be small ("this is my mor
 
 Peak-end is two designated frames.
 
-- **Peak.** The strongest moment. Place it on the Impact (`dramaturgy.md` §10). On Arc 3 (`patterns-and-genres.md` §4) the whole piece is that one moment — the peak is that moment, and the final image is the residue after it, which on Arc 3 may be the same frame. When they are the same frame, write "peak and final image are the same frame" and name the arc. On every other arc they are different frames.
-- **Final image.** The end, already required by `universal-rules.md` U11. It is a landing you chose. The last frame of a duration that simply ran out is not a final image — redesign the last shot.
+- **Peak.** The strongest moment. Place it on the Impact (`dramaturgy.md` §10). Name it as a time. In a piece that cuts, that time is its own shot. In a one-take — the user asked for one continuous shot, or the model file's one-take fix is in force (`seedance-25.md` §17) — that time sits inside the continuous shot. Do not add a cut to separate the peak from the final image.
+- **Final image.** The end, already required by `universal-rules.md` U11. It is a landing you chose. The last frame of a duration that simply ran out is not a final image — redesign the landing. On a one-take, redesign the end of the same shot.
 
-Write both at the top of the storyboard, next to the five anchors. The peak shot receives the most concrete physical detail in the piece and the clearest sound change. The final image receives the landing, quieter or harder on purpose, not by leftover.
+On Arc 3 (`patterns-and-genres.md` §4) the peak is that one instant, and the final image is the residue after it. They may be the same frame. When they are, write "peak and final image are the same frame" and name the arc. On every other arc they are different frames, which on a one-take means two times in one shot.
+
+Write both at the top of the storyboard, next to the five anchors. The peak moment receives the most concrete physical detail in the piece and the clearest sound change. The final image receives the landing, quieter or harder on purpose, not by leftover.
 
 On Arc 5 the peak is the moment the question becomes costly, and the final image is the question left standing, visible.
 
@@ -201,9 +213,9 @@ Run this on any deliverable that loaded this file. Fix a failed row before the p
 - [ ] **Premise** is one sentence, and the structure pays that sentence off.
 - [ ] **Every block** has a reason the viewer can feel without a caption.
 - [ ] **What the block gives** is written once per 5–10 second block, value or emotion, and no two neighbours match.
-- [ ] **Each scene changes what happens next**, the piece builds to something named, and the protagonist — or the viewer's understanding, when there is no person — is different at the final image.
+- [ ] **Narrative matches the chosen arc** (`patterns-and-genres.md` §4, the table in §4 above). Arcs 1 and 4: each scene changes what happens next, the piece builds to something named, and the protagonist — or the viewer's understanding, when there is no person — is different at the final image. Arc 2: the turn recontextualizes the opening, with no invented opponent. Arc 3: context, one peak, residue, and no manufactured next step. Arc 5: the chain is there and the final image is the question left standing.
 - [ ] **Location** first-views hold at least 2 seconds and read; **inserts** add a fact; **graphics** have a hold of at least 1 second, long enough to read the step.
-- [ ] **Sound arc** is written per block: feeling, diegetic or non-diegetic, one discrete event or a named silence, one stem in or out at each boundary. The music sentence is not copied across blocks.
+- [ ] **Sound arc** is written per block: feeling, diegetic or non-diegetic, one discrete event or a named silence, and a change at each boundary. The change is a stem in or out when the block has music. When the piece has no music, the change is a diegetic layer in or out, or a named silence that replaces the previous event. The same sentence is not copied across blocks, and a score is not added to create a stem.
 - [ ] **Wide-appeal filter** has been run: nothing off-topic, nothing that needs a glossary, the particular still present.
 - [ ] **Implied repetitions** are cut. **Non-progressive** shots and blocks are cut (state pair written, not assumed).
 - [ ] **Hedonic** sentence and **eudaimonic** sentence both exist, each with a concrete fact.
@@ -237,7 +249,7 @@ Clip 1, warm shop, steam, hands, a guitar bed, the word "bloom" in a caption. Cl
 
 Clip 2 of the failing version is gone — implied repetition, non-progressive, same gift. The glossary words are gone; the chip, the swell, and the wince stayed. Neighbouring blocks cannot swap sound without the piece breaking. The peak is the second sip. The final image is the window, not the sip. The wait is a visible change inside a 10-second block, not a claim that the block lasts longer than its timestamp.
 
-Each clip's prompt carries its own row, including the stem change written inside the clip, because the next generation will not remember the guitar you chose not to write.
+Each clip's prompt carries its own row, including the boundary change written inside the clip, because the next generation will not remember the guitar you chose not to write. A no-music cut of the same piece drops the piano and changes the diegetic layer instead: kettle and the hard tick, then water on grounds in a thinner room, then the tick and a named silence.
 
 ---
 
