@@ -187,7 +187,7 @@ Door swings shut, the light dies on his face.
   </tr>
   <tr>
     <td colspan="3" align="center" width="360"><a href="image/references/nano-banana.md"><img width="38" alt="Nano Banana" src="assets/logos/nanobanana-color.svg"><br><b>Nano Banana</b></a><br><sub>3 · 2.1 · 2 Lite · 2 · Pro <em>(семейство Gemini)</em></sub></td>
-    <td colspan="3" align="center" width="360"><a href="image/references/gpt-image.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/openai-dark.svg"><img width="38" alt="GPT Image" src="assets/logos/openai.svg"></picture><br><b>GPT Image</b></a><br><sub>2.5 Flare · 2.5 Sunburst · legacy 2</sub></td>
+    <td colspan="3" align="center" width="360"><a href="image/references/gpt-image.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/openai-dark.svg"><img width="38" alt="GPT Image" src="assets/logos/openai.svg"></picture><br><b>GPT Image</b></a><br><sub>2.6 Flare &amp; Sunburst · 2.5 Flare &amp; Sunburst · legacy 2</sub></td>
   </tr>
   <tr>
     <th colspan="6" align="center"><sub>ЗАКРЫТЫ СЛОЕМ <a href="video/references/universal-rules.md">УНИВЕРСАЛЬНЫХ ПРАВИЛ</a></sub></th>
@@ -207,7 +207,7 @@ Door swings shut, the light dies on his face.
 
 </div>
 
-Файлы моделей обновляются по мере релизов: у **Nano Banana 3** (декабрь 2026) отдельные референсы по прозрачной альфе RGBA, разбору на 3-6 слоёв PNG, редактируемому SVG, бинарным маскам, прямому апскейлу до 8K и zero-shot компьютерному зрению (сегментация, карты глубины, 3D-нормали); у Seedance 2.5 отдельный производственный референс по официальным гайдам ByteDance от 31 июля 2026; Kling 3.0 Turbo и Omni, GPT Image 2.5 (Flare/Sunburst) уже внутри.
+Файлы моделей обновляются по мере релизов: у **Nano Banana 3** (декабрь 2026) отдельные референсы по прозрачной альфе RGBA, разбору на 3-6 слоёв PNG, редактируемому SVG, бинарным маскам, прямому апскейлу до 8K и zero-shot компьютерному зрению (сегментация, карты глубины, 3D-нормали); у **GPT Image 2.6** (Flare и Sunburst, ноябрь 2026) добавлены рычаг `complexity`, нативный векторный SVG, зацикленные GIF (2-16 кадров) и правки через `markup`-оверлей при сохранении **GPT Image 2.5** для Responses API и Batch API; Seedance 2.5 и Kling 3.0 Turbo/Omni уже внутри.
 
 ## Как работает скилл video
 
@@ -223,7 +223,7 @@ Door swings shut, the light dies on his face.
 
 ## Что делает скилл image
 
-Арт-дирекшн для статики: editorial и продуктовая съёмка, постеры, UI-моки, инфографика, прозрачные вырезки PNG, разбор на 3-6 слоёв и параллакс, редактируемые слоистые SVG, правки по бинарным маскам и длинные серии правок, zero-shot компьютерное зрение (маски сегментации, метрическая глубина, 3D-нормали), консистентность персонажа в серии, раскадровки и кейфреймы для видео-пайплайна. Скилл сам выбирает между Nano Banana 3 и GPT Image 2.5 под задачу (слои, редактируемый SVG, прозрачность, 8K-апскейл, визуальное восприятие, реальные места и экстремальные пропорции уходят в Nano Banana 3; строгий цветовой и шрифтовой бренд-контроль, 5-слотовые UI-макеты и 16 референсов - в GPT Image 2.5) и пишет промпт в родной структуре выбранной модели.
+Арт-дирекшн для статики: editorial и продуктовая съёмка, постеры, UI-моки, инфографика, прозрачные вырезки PNG, разбор на 3-6 слоёв и параллакс, редактируемые слоистые SVG, зацикленные GIF-анимации, правки по разметке и бинарным маскам, zero-shot компьютерное зрение (маски сегментации, метрическая глубина, 3D-нормали), консистентность персонажа в серии, раскадровки и кейфреймы для видео-пайплайна. Скилл работает со всеми актуальными версиями семейств **Nano Banana** (`3 / 2.1 / 2 / 2 Lite / Pro`) и **GPT Image** (`2.6 / 2.5 Flare & Sunburst`), выбирает точную модель под задачу и пишет промпт в её родной структуре.
 
 Скиллы работают в связке: `image` собирает character sheet и кейфреймы, `video` оживляет их через motion brief, а не через пересказ сцены заново.
 
@@ -283,13 +283,14 @@ cp -r visual-skills/video visual-skills/image ~/.claude/skills/
 ## Что нового
 
 <details open>
-<summary><b>10.12.2026 - Nano Banana 3: слои, альфа, редактируемый SVG и компьютерное зрение (v1.1.0)</b></summary>
+<summary><b>10.12.2026 - Nano Banana 3 и GPT Image 2.6 (v1.2.0)</b></summary>
 
-Полное обновление скилла `image` под **Nano Banana 3** (`gemini-nano-banana-3`, релиз 8 декабря 2026) по официальному гайду Google DeepMind *Promptable Visual Perception*, промпт-гайду Google Cloud, документации Gemini API и ноутбукам `google-gemini/cookbook`:
+Полное обновление скилла `image` (все обновлённые референсы приведены к английскому языку) с поддержкой полных линеек **Nano Banana** (`3`, `2.1`, `2`, `2 Lite`, `Pro`) и **GPT Image** (`2.6` и `2.5` `Flare` / `Sunburst`) по официальной документации Google DeepMind, Google Cloud, Gemini Cookbook и OpenAI:
 
-- Новый файл [`image/references/layers-and-assets.md`](image/references/layers-and-assets.md): нативная прозрачность RGBA (правила без гало, полупрозрачность, ghost-mannequin извлечение), разбор на 3-6 слоёв PNG и генерация многослойного параллакса из текста, одиночные и групповые вырезки плюс двухкартиночный трюк с красной рамкой, редактируемый слоистый SVG (`task: "svg_layering"`), трёхступенчатая лестница правок (Keep Clause, дудлы и стрелки, бинарные PNG-маски), обёртка на 3D-упаковку, подмена шрифта по образцу и прямой апскейл до 2K/4K/8K (`task: "upscale"`).
-- Новый файл [`image/references/visual-perception.md`](image/references/visual-perception.md): zero-shot компьютерное зрение через lossless RGB-контракты - 5 режимов 2D-сегментации (плотные инстансы, своя RGB-палитра, referring и вопросы, сортировка по знанию о мире, чисто геометрический JSON `[0, 1000]` с боксами и точками), управляемая метрическая глубина (сквозь стекло или плоскость стекла, плоский холст или 3D-сцена), управляемые 3D-нормали в пространстве камеры (снятие преграды, зеркало или отражение, портрет или мятая бумага), плюс пайплайны релайтинга (G-buffer) и шейдер-листов для 2.5D.
-- Обновлены роутер [`image/SKILL.md`](image/SKILL.md), таблица выбора и цены в [`image/references/models.md`](image/references/models.md) и файл [`image/references/nano-banana.md`](image/references/nano-banana.md) (линейка NB3 / NB2.1 / NB2 Lite / NBP, Photographer's Brief с оптикой в NB3, четыре привычки NB3, видео и PDF на вход, сетка разрешений до 8K, кастомные размеры и ограничения `v1beta`).
+- Новый файл [`image/references/layers-and-assets.md`](image/references/layers-and-assets.md): Nano Banana 3 - нативная прозрачность RGBA, разбор на 3-6 слоёв PNG и генерация параллакса из текста, вырезки и двухкартиночный трюк с красной рамкой, редактируемый слоистый SVG (`task: "svg_layering"`), трёхступенчатая лестница правок, 3D-упаковка, подмена шрифта по образцу и прямой апскейл до 2K/4K/8K (`task: "upscale"`).
+- Новый файл [`image/references/visual-perception.md`](image/references/visual-perception.md): Nano Banana 3 - zero-shot компьютерное зрение через lossless RGB-контракты (5 режимов 2D-сегментации, управляемая метрическая глубина, 3D-нормали в пространстве камеры, G-buffer релайтинг и 2.5D шейдер-листы).
+- Обновлён [`image/references/gpt-image.md`](image/references/gpt-image.md): **GPT Image 2.6** (`gpt-image-2.6-flare`, `gpt-image-2.6-sunburst`) - отдельный рычаг `complexity` (`low`/`medium`/`high`), нативный векторный SVG (`output_format: "svg"`), зацикленные анимированные GIF (`output_format: "gif"`, 2-16 кадров) и правки через прозрачный PNG-оверлей `markup` при сохранении **GPT Image 2.5** для Responses API и Batch API.
+- Обновлены роутер [`image/SKILL.md`](image/SKILL.md), [`image/references/models.md`](image/references/models.md) и [`image/references/nano-banana.md`](image/references/nano-banana.md): полная маршрутизация по версиям обоих семейств, сверенные бенчмарки и цены, Photographer's Brief с оптикой в NB3, видео/PDF на вход и сетка 8K.
 
 </details>
 
@@ -313,7 +314,7 @@ cp -r visual-skills/video visual-skills/image ~/.claude/skills/
 
 ## Источники
 
-Драматургия дистиллирована из Уолтера Мёрча («In the Blink of an Eye»), Акиры Куросавы, Дэвида Финчера, Стивена Спилберга, Джонатана Глейзера и Пон Джун-хо. Синтаксис моделей сверен с официальной документацией ByteDance, Kuaishou, Google (Nano Banana 3, декабрь 2026) и OpenAI и промпт-гайдами fal.ai.
+Драматургия дистиллирована из Уолтера Мёрча («In the Blink of an Eye»), Акиры Куросавы, Дэвида Финчера, Стивена Спилберга, Джонатана Глейзера и Пон Джун-хо. Синтаксис моделей сверен с официальной документацией ByteDance, Kuaishou, Google (Nano Banana 3, декабрь 2026) и OpenAI (GPT Image 2.6 и 2.5, ноябрь 2026) и промпт-гайдами fal.ai.
 
 Логотипы в таблице моделей взяты из [lobe-icons](https://github.com/lobehub/lobe-icons) (MIT). Каждый знак остаётся собственностью владельца и используется здесь только для обозначения модели.
 
@@ -321,4 +322,4 @@ cp -r visual-skills/video visual-skills/image ~/.claude/skills/
 
 **CC BY 4.0** - используйте, форкайте, стройте своё, в том числе коммерчески. Одно правило: **указывайте автора**. Любая копия или производная, включая скиллы, собранные AI-агентами из этих файлов, обязана сохранить строку атрибуции: *Serge Shima - [github.com/smixs/visual-skills](https://github.com/smixs/visual-skills)*. Подробности в [LICENSE](LICENSE) и [NOTICE](NOTICE).
 
-**Теги:** `claude` · `claude-skills` · `ai-video-generation` · `ai-image-generation` · `seedance` · `kling` · `veo` · `nano-banana` · `gpt-image-2.5` · `ai-film-directing` · `storyboard` · `prompt-engineering`
+**Теги:** `claude` · `claude-skills` · `ai-video-generation` · `ai-image-generation` · `seedance` · `kling` · `veo` · `nano-banana` · `gpt-image-2.6` · `gpt-image-2.5` · `ai-film-directing` · `storyboard` · `prompt-engineering`

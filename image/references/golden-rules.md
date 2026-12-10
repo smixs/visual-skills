@@ -1,65 +1,67 @@
 # Golden Rules
 
-Универсальные принципы. Работают для **обеих** семей моделей (Nano Banana и GPT Image 2.5).
-Для модельной специфики см. [nano-banana.md](nano-banana.md), [gpt-image.md](gpt-image.md).
+Universal principles that apply across **both** model families (Nano Banana and GPT Image). For model-specific syntax and parameters, see [nano-banana.md](nano-banana.md) and [gpt-image.md](gpt-image.md).
 
 ## 1. Start with a Verb
 
-Tell the model the primary operation: "Create", "Generate", "Design", "Transform", "Convert", "Edit". This sets the intent before details.
+State the primary operation upfront: `"Create"`, `"Generate"`, `"Design"`, `"Transform"`, `"Convert"`, `"Edit"`, `"Decompose"`, `"Extract"`. Sets intent before details.
 
 ## 2. Positive Framing
 
-Describe what you WANT, not what you don't want. The model understands presence better than absence.
+Describe what you WANT, not what you don't want. Models render presence more reliably than absence.
 
-- ✅ "empty street" → ❌ "street with no cars"
-- ✅ "clean background" → ❌ "no clutter"  
-- ✅ "solo portrait" → ❌ "no other people"
+- Yes: `"empty cobblestone street"` · No: `"street with no cars"`
+- Yes: `"clean background"` · No: `"no clutter"`
+- Yes: `"solo portrait"` · No: `"no other people"`
+
+*(Valid exceptions: explicit exclusions like `"no logos, no watermarks, no extra text"` and direct removals like `"remove the mug"`.)*
 
 ## 3. Edit, Don't Re-roll
 
-Image 80% correct? Request specific change:
-- "Change lighting to sunset"
-- "Make text neon blue"
-- "Move chart to right third"
+Image 80% right? Request one targeted change instead of starting over:
+- `"Change lighting to golden-hour sunset. Keep everything else identical. Change nothing else."`
+- `"Change headline color to #3b82f6. Change nothing else."`
+- `"Move chart to the right third. Keep palette and typography unchanged."`
+
+When making multiple variants, branch **1–2 hops from a sharp approved master** rather than chaining 7–8 edits in a row.
 
 ## 4. Natural Language
 
-❌ Bad: "Cool car, neon, city, night, 8k"
-✅ Good: "A cinematic wide shot of a futuristic sports car speeding through a rainy Tokyo street at night. Neon signs reflect off wet pavement and metallic chassis."
+- Bad: `"Cool car, neon, city, night, 8k"`
+- Good: `"A cinematic wide shot of a futuristic sports car speeding through a rainy Tokyo street at night. Neon signs reflect off wet pavement and metallic chassis."`
 
 ## 5. Be Specific
 
 | Element | Vague | Specific |
 |---------|-------|----------|
-| Subject | "a woman" | "sophisticated elderly woman in vintage Chanel-style suit" |
-| Material | "shiny" | "brushed steel with matte finish" |
-| Color | "dark green" | "#0d3d2d deep emerald" |
-| Position | "on the right" | "right third, bleeding off edge" |
+| Subject | `"a woman"` | `"sophisticated elderly woman in vintage Chanel-style tweed suit"` |
+| Material | `"shiny"` | `"brushed steel with satin matte finish"` |
+| Color | `"dark green"` | `"#0d3d2d deep emerald"` |
+| Position | `"on the right"` | `"right third, bleeding off edge"` |
 
-## 6. Provide Context
+## 6. Provide Context & Purpose
 
-Context helps model make logical decisions:
-- "for Brazilian gourmet cookbook" → infers professional plating, shallow DOF
-- "for executive strategy presentation" → infers corporate aesthetic
-- "for children's educational app" → infers friendly, colorful style
+Context lets the model make smart visual decisions automatically:
+- `"for a Brazilian gourmet cookbook"` → infers professional plating, shallow depth of field
+- `"for an executive strategy presentation"` → infers clean corporate grid
+- `"for a children's educational app"` → infers friendly, tactile style
 
 ## 7. Quote Text Exactly
 
-Any text for rendering goes in quotes:
-- "[HEADLINE TEXT]"
-- Labels: "[Revenue Growth]", "[Net Income]"
-- Specify weight: bold, thin, extra bold
-- Specify position: "upper third", "centered"
+Every text string to render goes in quotes:
+- Headline: `"HEADLINE TEXT"`
+- Labels: `"Revenue Growth"`, `"Net Income"`
+- Specify weight (bold, thin, extra bold), color (HEX), font or specimen, and position (`"upper third"`, `"centered"`).
 
-## Prompt Template
+## Base Prompt Template
 
-```
+```text
 Create a [TYPE] for [CONTEXT].
 
 Background: [Description with hex colors]. [Atmospheric effects].
 
 [HERO ELEMENT]:
-[Detailed description - position, lighting, angle]
+[Detailed description — position, lighting, angle, materials]
 
 Typography:
 Line 1: "[TEXT]" in [weight], [color], [size], [position]
@@ -71,127 +73,65 @@ Mood: [Emotional descriptor]
 Format: [ASPECT RATIO]
 ```
 
-> **Thinking Mode** (NB only), **`quality: low/medium/high/xhigh/max`** (GPT Image 2.5 only) — см. соответствующие references.
+> Model levers — `thinking_level` (Nano Banana), `quality` & `complexity` (GPT Image 2.6/2.5) — go in the model config header, not inside the prompt prose.
 
-## Cost Optimization (Batch Work)
+## Cost Optimization (Draft → Lock → Final)
 
-- **Nano Banana 3:** прогон черновиков и итераций на `1K` (`thinking_level: minimal` / `medium`) → отбор → прямой апскейл финалистов через `task: "upscale"` до `2K`/`4K`/`8K` (или Batch API со скидкой 50%). На legacy NB2 доступен `0.5K`.
-- **GPT Image 2.5:** прогон на `quality: low` → отбор → переген на `medium` или `high`.
+- **Nano Banana 3:** draft & iterate at `1K` (`minimal` / `medium` thinking) → lock winner → direct `task: "upscale"` to `2K` / `4K` / `8K` (or Batch API −50%). On `NB2`, `0.5K` (`512px`) is available for ultra-cheap thumbnails.
+- **GPT Image 2.6 / 2.5:** explore on `2.6-flare` at `quality: low` (~6s) → lock composition → render final on `medium` / `high` (switch to `sunburst` only when `flare` misses detail).
 
-В обоих случаях: дешёвая разведка → дорогой финал.
-
-## Conversational Refinement
-
-After generation:
-- "Change the headline color to #3b82f6"
-- "Add subtle drop shadow to text"
-- "Increase contrast, make it more dramatic"
-- "Soften the background, add blur"
+In both families: cheap exploration first, high-resolution final last.
 
 ## Reference Images
 
-Multi-image вход: **NB до 14**, **GPT Image 2.5 до 16**. Индексируй с ролью каждой картинки.
+Multi-image inputs: **Nano Banana up to 14**, **GPT Image up to 16**. Always number each image with its explicit role AND state what NOT to copy (background, lighting, branding).
 
-Используй для:
-
-**Вписать в существующий дизайн:**
-```
-[Attach design/layout image]
-Create content following this exact layout and style.
+**Match an existing layout:**
+```text
+[Attach layout image]
+Create content following this exact layout and visual hierarchy.
 Replace [ELEMENT] with [NEW CONTENT].
-Keep colors, typography, composition.
+Keep colors, typography, and composition identical.
 ```
 
-**Лицо/персонаж как референс:**
-```
+**Face / character reference:**
+```text
 [Attach portrait]
-Use this person's face. Keep features exactly the same.
-Change: [expression/pose/setting]
+Use this person's face. Keep facial features and proportions exactly the same.
+Change: [expression / pose / setting]
 ```
 
-**Продукт/объект как референс:**
-```
+**Product / object reference:**
+```text
 [Attach product photo]
 Place this product in [NEW CONTEXT].
-Match lighting and perspective.
+Match scene lighting, reflections, and perspective. Preserve label legibility exactly.
 ```
 
-**Стиль как референс:**
-```
-[Attach style reference]
-Create [NEW CONTENT] in this exact visual style.
-Match colors, textures, mood.
-```
-
-**Несколько референсов сразу:**
-```
-[Attach Image 1 - face]
-[Attach Image 2 - outfit]
-[Attach Image 3 - background]
-Combine: face from Image 1, outfit style from Image 2, setting from Image 3.
+**Combine multiple references:**
+```text
+Image 1: face reference (keep likeness only)
+Image 2: outfit reference (apply garment cut and fabric only; ignore studio backdrop)
+Image 3: background location (use environment and daylight)
+Combine: face from Image 1 wearing outfit from Image 2 in the setting of Image 3.
 ```
 
-## World Knowledge Anchors
+## World-Knowledge Anchors
 
-GPT Image 2.5 обладает глубокими знаниями о культуре, эпохах и визуальных стилях. Вместо описания каждой детали — дай модели культурный/временной/жанровый якорь, и она сама заполнит аутентичные детали.
+Both **Nano Banana 3** (World Knowledge 0.776 + live Web/Image Search grounding) and **GPT Image 2.6 / 2.5** possess deep cultural, historical, and stylistic knowledge. Use one concise anchor to summon an authentic visual world instead of enumerating clichés.
 
-### Три типа якорей
+### Three Anchor Types
 
-**Era anchors** — временной и географический маркер, который вызывает целый визуальный мир:
-- "Bethel, NY, August 1969" → Woodstock aesthetic без необходимости описывать тай-дай, грязь, сцены
-- "Berlin, November 1989" → падение стены, толпы, граффити, эйфория
-- "Tokyo, 1982" → неоновый Shinjuku, аналоговая электроника, ранний cyberpunk
+- **Era anchors:** `"Bethel, NY, August 1969"`, `"Berlin, November 1989"`, `"Tokyo, 1982"`, `"Havana, 1957"`.
+- **Cultural anchors:** `"Soviet constructivism poster about [modern topic]"`, `"Ukiyo-e woodblock print of [modern scene]"`.
+- **Genre / visual-lens anchors:** `"Peter Lindbergh editorial influence"`, `"Wes Anderson symmetry and pastel palette"`, `"Studio Ghibli watercolor mood"`, `"Roger Deakins natural practical lighting"`.
 
-**Cultural anchors** — перенос визуального языка одного культурного объекта на другой контекст:
-- "{game_title} in {real_city}" → автоматически применяет визуальный стиль игры к реальной локации (GTA style, Persona style, и т.д.)
-- "Soviet constructivism poster about {modern_topic}" → стиль Родченко/Эль Лисицкого на современную тему
-- "Ukiyo-e print of {modern_scene}" → японская гравюра с современным содержанием
+### Anchor Rules
 
-**Genre anchors** — режиссёр/фотограф/движение как линза:
-- "Peter Lindbergh influence" → сильный Ч/Б, минимальная ретушь, raw editorial
-- "Wes Anderson palette" → симметричный кадр, пастельная палитра, центрированная композиция
-- "Studio Ghibli mood" → мягкое акварельное небо, зелёная листва, тёплый ностальгический свет
-- "Roger Deakins lighting" → натуральный свет, глубокие тени, кинематографичный объём
-
-### Правила использования
-
-1. **Используй как HIGH-LEVEL steering** — якорь задаёт настроение и эстетику, а не заменяет весь промпт
-2. **Комбинируй с конкретными визуальными деталями** — якорь устанавливает мир, детали устанавливают специфику
-3. **Не стакай несколько genre anchors** — выбери один. "Peter Lindbergh + Wes Anderson" = каша
-4. **Era/cultural anchors работают отлично на обеих актуальных моделях** — и на **Nano Banana 3** (World Knowledge 0.776 + Web/Image Search grounding), и на **GPT Image 2.5** (0.738). На старом NB2 результат менее предсказуем — NB2 больше опирается на явные описания
-
-### Примеры
-
-**Era anchor + конкретные детали:**
-```
-Create an editorial portrait set in Havana, 1957.
-
-Subject: jazz musician leaning against pastel-colored colonial building,
-holding trumpet loosely at his side. Linen suit, open collar.
-Lighting: harsh Caribbean afternoon sun, deep shadows under awning.
-Format: 3:4
-```
-> "Havana, 1957" вызывает: старые американские машины на заднем плане, облупившаяся штукатурка, кованые балконы, тропическая атмосфера — без необходимости это описывать.
-
-**Cultural anchor + новый контекст:**
-```
-Create a scene of a quiet Kyoto temple garden, rendered in the visual style
-of Studio Ghibli. Morning mist over moss-covered stones, a single monk
-sweeping fallen maple leaves. Soft watercolor textures, warm nostalgic palette.
-Format: 16:9
-```
-> "Studio Ghibli" задаёт акварельность, теплоту, ностальгию. Детали (мох, клён, монах) задают конкретную сцену.
-
-**Genre anchor + специфика:**
-```
-Create a fashion editorial portrait with Peter Lindbergh influence.
-
-Subject: model in oversized men's blazer, no makeup, wind-tousled hair.
-Setting: empty winter beach, overcast sky.
-Mood: raw, unpolished beauty
-Format: 2:3
-```
-> "Peter Lindbergh influence" даёт: мощный Ч/Б (или desaturated), отсутствие ретуши, raw emotional quality. Детали (пляж, блейзер, ветер) конкретизируют кадр.
+1. **Use as high-level steering** — the anchor sets the world; concrete details set the specific shot.
+2. **Never stack conflicting genre anchors** — pick one (`"Peter Lindbergh + Wes Anderson"` collapses into mush).
+3. **Verify historical accuracy** — check wardrobe, vehicles, and signage against the era.
+4. *(On older NB2/Lite without search grounding, pair anchors with explicit visual details for predictability.)*
 
 ---
 

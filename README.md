@@ -187,7 +187,7 @@ None of this is advice the agent is free to skip. `dramaturgy.md` loads before a
   </tr>
   <tr>
     <td colspan="3" align="center" width="360"><a href="image/references/nano-banana.md"><img width="38" alt="Nano Banana" src="assets/logos/nanobanana-color.svg"><br><b>Nano Banana</b></a><br><sub>3 · 2.1 · 2 Lite · 2 · Pro <em>(Gemini image family)</em></sub></td>
-    <td colspan="3" align="center" width="360"><a href="image/references/gpt-image.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/openai-dark.svg"><img width="38" alt="GPT Image" src="assets/logos/openai.svg"></picture><br><b>GPT Image</b></a><br><sub>2.5 Flare · 2.5 Sunburst · legacy 2</sub></td>
+    <td colspan="3" align="center" width="360"><a href="image/references/gpt-image.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/openai-dark.svg"><img width="38" alt="GPT Image" src="assets/logos/openai.svg"></picture><br><b>GPT Image</b></a><br><sub>2.6 Flare &amp; Sunburst · 2.5 Flare &amp; Sunburst · legacy 2</sub></td>
   </tr>
   <tr>
     <th colspan="6" align="center"><sub>COVERED BY THE <a href="video/references/universal-rules.md">UNIVERSAL-RULES</a> LAYER</sub></th>
@@ -207,7 +207,7 @@ None of this is advice the agent is free to skip. `dramaturgy.md` loads before a
 
 </div>
 
-Model files are updated as new versions ship — **Nano Banana 3** (December 2026) has dedicated references for native RGBA transparency, 3–6 layer PNG decomposition, editable layered SVG, hard binary masks, 8K direct upsampling, and zero-shot dense visual perception (segmentation, metric depth, 3D surface normals); Seedance 2.5 has a dedicated production reference built from ByteDance's official guides of July 31, 2026; Kling 3.0 Turbo and Omni and GPT Image 2.5 (Flare/Sunburst) are already in.
+Model files are updated as new versions ship — **Nano Banana 3** (December 2026) has dedicated references for native RGBA transparency, 3–6 layer PNG decomposition, editable layered SVG, hard binary masks, 8K direct upsampling, and zero-shot dense visual perception (segmentation, metric depth, 3D surface normals); **GPT Image 2.6** (Flare & Sunburst, November 2026) adds decoupled `complexity` control, native vector SVG, looping animated GIFs (2–16 frames), and markup-guided edits while keeping **GPT Image 2.5** for Responses & Batch API workflows; Seedance 2.5 and Kling 3.0 Turbo/Omni are already in.
 
 ## How the video skill works
 
@@ -223,7 +223,7 @@ Output formats: a single prompt, a stitched multi-clip sequence with continuity 
 
 ## What the image skill does
 
-Art direction for still images: editorial and product photography, posters, UI mockups, infographics, transparent PNG cutouts, 3–6 layer decomposition and parallax plates, editable layered SVG, hard-mask and multi-turn edits, zero-shot dense visual perception (segmentation masks, metric depth, 3D surface normals), character continuity across a series, storyboards and animatic keyframes for the video pipeline. It picks between Nano Banana 3 and GPT Image 2.5 per task (layers, editable SVG, native alpha, 8K upsampling, visual perception, real-place grounding and extreme aspect ratios go to Nano Banana 3; strict color/font brand control, 5-slot UI layouts and 16-reference composites go to GPT Image 2.5), then writes the prompt in that model's native structure.
+Art direction for still images: editorial and product photography, posters, UI mockups, infographics, transparent PNG cutouts, 3–6 layer decomposition and parallax plates, editable layered SVG, looping animated GIFs, markup/hard-mask and multi-turn edits, zero-shot dense visual perception (segmentation masks, metric depth, 3D surface normals), character continuity across a series, storyboards and animatic keyframes for the video pipeline. It picks across the full **Nano Banana** (`3 / 2.1 / 2 / 2 Lite / Pro`) and **GPT Image** (`2.6 / 2.5 Flare & Sunburst`) families per task, then writes the prompt in that model's native structure.
 
 The two skills chain: `image` builds the character sheets and keyframes, `video` turns them into motion with a proper motion brief instead of a re-described scene.
 
@@ -283,13 +283,14 @@ cp -r visual-skills/video visual-skills/image ~/.claude/skills/
 ## What's new
 
 <details open>
-<summary><b>2026-12-10 — Nano Banana 3: layers, alpha, editable SVG &amp; promptable visual perception (v1.1.0)</b></summary>
+<summary><b>2026-12-10 — Nano Banana 3 &amp; GPT Image 2.6 (v1.2.0)</b></summary>
 
-Full upgrade of the `image` skill to **Nano Banana 3** (`gemini-nano-banana-3`, released Dec 8, 2026), built from Google DeepMind's *Promptable Visual Perception* guide, Google Cloud's official *Ultimate Nano Banana 3 Prompting Guide*, the Gemini API docs, and the official `google-gemini/cookbook` notebooks:
+Full upgrade of the `image` skill (all updated references standardized in English) covering the complete **Nano Banana** (`3`, `2.1`, `2`, `2 Lite`, `Pro`) and **GPT Image** (`2.6` and `2.5` `Flare` / `Sunburst`) families, built from official Google DeepMind, Google Cloud, Gemini Cookbook, and OpenAI docs:
 
-- New [`image/references/layers-and-assets.md`](image/references/layers-and-assets.md): native RGBA alpha transparency (anti-halo rules, partial alpha, ghost-mannequin extraction), 3–6 registered full-canvas PNG layer decomposition and direct text-to-layers parallax generation, single/multi-object cutouts plus the two-image red-box markup trick, editable layered SVG (`task: "svg_layering"`), 3-tier precision editing ladder (Keep Clause → doodles → binary PNG masks), 3D packaging wrap, font specimen swap, and direct 2K/4K/8K upsampling (`task: "upscale"`).
-- New [`image/references/visual-perception.md`](image/references/visual-perception.md): zero-shot dense visual perception via lossless RGB contracts — 5 open-ended 2D segmentation modes (crowded instance, custom-palette semantic, referring/reasoning questions, world-knowledge ordering, and `[0, 1000]` box/point JSON), steerable monocular metric depth (through-glass vs. first-surface, flat canvas vs. 3D scene), steerable camera-space 3D surface normals (occlusion removal, mirror plane vs. reflection, depicted 3D vs. physical print), and G-buffer relighting / 2.5D shader-sheet pipelines.
-- Updated router [`image/SKILL.md`](image/SKILL.md), [`image/references/models.md`](image/references/models.md) (verified Dec 2026 benchmarks and pricing), and [`image/references/nano-banana.md`](image/references/nano-banana.md) (NB3 / NB2.1 / NB2 Lite / NBP lineup, Photographer's Brief optics support, Four NB3 Habits, Video/PDF-to-image, 8K area-equivalent table, custom `WIDTHxHEIGHT`, and `v1beta` API rules).
+- New [`image/references/layers-and-assets.md`](image/references/layers-and-assets.md): Nano Banana 3 native RGBA transparency, 3–6 registered full-canvas PNG layer decomposition and text-to-parallax generation, single/multi-object cutouts plus the two-image red-box markup trick, editable layered SVG (`task: "svg_layering"`), 3-tier precision editing ladder (Keep Clause → doodles → binary PNG masks), 3D packaging wrap, font specimen swap, and direct 2K/4K/8K upsampling (`task: "upscale"`).
+- New [`image/references/visual-perception.md`](image/references/visual-perception.md): Nano Banana 3 zero-shot dense visual perception via lossless RGB contracts — 5 open-ended 2D segmentation modes (crowded instance, custom-palette semantic, referring/reasoning questions, world-knowledge ordering, and `[0, 1000]` box/point JSON), steerable monocular metric depth, steerable camera-space 3D surface normals, and G-buffer relighting / 2.5D shader-sheet pipelines.
+- Updated [`image/references/gpt-image.md`](image/references/gpt-image.md): **GPT Image 2.6** (`gpt-image-2.6-flare`, `gpt-image-2.6-sunburst`) decoupled `complexity` control (`low`/`medium`/`high`), native vector SVG (`output_format: "svg"`), native looping animated GIFs (`output_format: "gif"`, 2–16 frames), and transparent PNG `markup` overlay edits — while keeping **GPT Image 2.5** for Responses API and Batch API workflows.
+- Updated router [`image/SKILL.md`](image/SKILL.md), [`image/references/models.md`](image/references/models.md), and [`image/references/nano-banana.md`](image/references/nano-banana.md): full multi-version routing (NB3 / NB2.1 / NB2 / NB2 Lite / NBP and GPT Image 2.6 / 2.5), verified benchmarks & pricing, Photographer's Brief optics support on NB3, Video/PDF-to-image, and 8K area-equivalent tables.
 
 </details>
 
@@ -313,7 +314,7 @@ New [`video/references/seedance-25.md`](video/references/seedance-25.md), built 
 
 ## Credits
 
-Dramaturgy distilled from Walter Murch (*In the Blink of an Eye*), Akira Kurosawa, David Fincher, Steven Spielberg, Jonathan Glazer and Bong Joon Ho. Model syntax verified against official ByteDance, Kuaishou, Google (Nano Banana 3, Dec 2026) and OpenAI docs plus fal.ai prompting guides.
+Dramaturgy distilled from Walter Murch (*In the Blink of an Eye*), Akira Kurosawa, David Fincher, Steven Spielberg, Jonathan Glazer and Bong Joon Ho. Model syntax verified against official ByteDance, Kuaishou, Google (Nano Banana 3, Dec 2026) and OpenAI (GPT Image 2.6 & 2.5, Nov 2026) docs plus fal.ai prompting guides.
 
 Vendor marks in the model table come from [lobe-icons](https://github.com/lobehub/lobe-icons) (MIT). Each mark stays the property of its owner and is used here only to identify the model it labels.
 
@@ -321,4 +322,4 @@ Vendor marks in the model table come from [lobe-icons](https://github.com/lobehu
 
 **CC BY 4.0** — use it, fork it, build on it, commercially too. One rule: **credit the author**. Any copy or derivative — including skills assembled by AI agents from these files — must keep the attribution line: *Serge Shima — [github.com/smixs/visual-skills](https://github.com/smixs/visual-skills)*. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-**Tags:** `claude` · `claude-skills` · `ai-video-generation` · `ai-image-generation` · `seedance` · `kling` · `veo` · `nano-banana` · `gpt-image-2.5` · `ai-film-directing` · `storyboard` · `prompt-engineering`
+**Tags:** `claude` · `claude-skills` · `ai-video-generation` · `ai-image-generation` · `seedance` · `kling` · `veo` · `nano-banana` · `gpt-image-2.6` · `gpt-image-2.5` · `ai-film-directing` · `storyboard` · `prompt-engineering`

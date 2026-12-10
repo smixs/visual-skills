@@ -2,61 +2,65 @@
 name: image
 license: CC-BY-4.0 (attribution required — Serge Shima, github.com/smixs/visual-skills)
 description: >
-  Image prompting skill for Nano Banana (NB3 / NB2.1 / NB2 Lite / NBP) and GPT Image 2.5 (Flare/Sunburst).
-  Writes ready-to-use prompts with model/quality/thinking/size recommendations. Use when: "нарисуй",
-  "сгенерируй картинку", "image prompt", "промпт для картинки", blog covers, slides, posters,
-  product shots, UI mockups, storyboards, character sheets, edit/colorize, style transfer,
-  vision analysis, image-to-prompt, nb, NB3, NB2, NBP, nano banana 3, gpt-image-2.5,
+  Image prompting skill for the Nano Banana family (NB3 / NB2.1 / NB2 / NB2 Lite / NBP) and
+  GPT Image family (2.6 & 2.5 Flare/Sunburst). Writes ready-to-use prompts with model, quality,
+  complexity, thinking, format, and size recommendations. Use when: "нарисуй", "сгенерируй
+  картинку", "image prompt", "промпт для картинки", blog covers, slides, posters, product shots,
+  UI mockups, storyboards, character sheets, edit/colorize, style transfer, vision analysis,
+  image-to-prompt, nb, NB3, NB2.1, NB2, NBP, nano banana, gpt-image-2.6, gpt-image-2.5,
   multi-panel grids, transparent PNG cutouts, layer decomposition, parallax layers, editable SVG,
-  hard mask editing, 8K upscaling, dense visual perception (segmentation masks, depth maps,
-  3D surface normals), ecommerce product photography, fashion editorial, food/beverage ads,
-  cinematic portraits. Do NOT use for: video (use video skill), 3D models, audio, non-image tasks.
+  animated GIFs, markup/mask editing, 8K upscaling, dense visual perception (segmentation masks,
+  depth maps, 3D surface normals), ecommerce product photography, fashion editorial,
+  food/beverage ads, cinematic portraits. Do NOT use for: video (use video skill), 3D models,
+  audio, non-image tasks.
 ---
 
-# Image Prompting — Nano Banana 3 & GPT Image 2.5
+# Image Prompting — Nano Banana & GPT Image
 
-This skill writes image prompts. It does not generate images. The output is: model name + quality / thinking / background / task / size / aspect ratio + the prompt itself.
+This skill writes image prompts. It does not generate images. The output is: model name + model-specific settings (`quality` / `complexity` / `thinking` / `background` / `output_format` / `task` / `size` / `aspect_ratio`) + the prompt itself.
 
-The body of this SKILL.md is intentionally thin so you cannot fake a result by reading it alone. The actual rules — what the models reward, what they punish, how to phrase a 5-slot template, when to add `quality: high`, when to use layer decomposition, editable SVG, hard masks, or RGB perception contracts — live only in the reference files.
+The body of this SKILL.md is intentionally thin so you cannot fake a result by reading it alone. The actual rules — what each model family and version rewards, what it punishes, how to phrase a 5-slot template, when to tune `complexity` vs. `quality`, when to use layer decomposition, SVG/GIF output, markup/hard masks, or RGB perception contracts — live only in the reference files.
 
 ## Route first — is this actually an image-prompt task?
 
-- **Motion, clips, montage** (Seedance, Kling, Veo, any image-to-video): use the sibling `video` skill. This skill's storyboard, keyframe, and parallax-layer outputs feed it.
+- **Motion, clips, montage** (Seedance, Kling, Veo, any image-to-video): use the sibling `video` skill. This skill's storyboard, keyframe, and parallax-layer outputs feed it. *(Short 2–16 frame looping GIFs belong here via GPT Image 2.6.)*
 - **No idea or script yet** (user wants a concept or an ad scenario, not a picture): if the `creative-director` skill is installed, start there — it develops ideas and scripts for commercials and beyond ([github.com/smixs/creative-director-skill](https://github.com/smixs/creative-director-skill)).
-- **A concrete image, layered asset, SVG, or dense perception map is needed** — this skill. Continue below.
+- **A concrete image, layered asset, SVG, looping GIF, or dense perception map is needed** — this skill. Continue below.
 
 ---
 
 # Reading order
 
-Each model has its own syntax; common rules applied without it give generic results. Read in this order before writing a prompt:
+Each model family and version has its own syntax and capabilities; common rules applied without it give generic results. Read in this order before writing a prompt:
 
 ### Step 1 — always read first → [models.md](references/models.md)
 
-Decide: **Nano Banana** (NB3 default, NB2.1 for lower-cost everyday runs, NB2 Lite for 1K drafts, NBP for interleaved stories/3 style refs) or **GPT Image 2.5** (Flare for speed, Sunburst for precision color/font control and 5-slot brand layouts). The choice changes the prompt syntax fundamentally — natural-language narrative + keep clause vs. labeled 5-slot template, thinking levels vs. `quality`, and exclusive NB3 features (layers, editable SVG, 8K upscale, dense visual perception, image grounding).
+Pick both the **family** and the **exact tier**:
+- **Nano Banana family:** `NB3` (primary default + exclusive layers/alpha/SVG/8K/perception), `NB2.1` (lower-cost everyday & strong stylization up to 4K), `NB2` (only tier with `0.5K` drafts), `NB2 Lite` (fast 1K drafts), `NBP` (interleaved text+images, 3 dedicated style refs).
+- **GPT Image family:** `GPT Image 2.6` (`Flare` for speed, `Sunburst` for detail — adds `complexity`, native `svg`, looping `gif`, and markup edits on Image API), `GPT Image 2.5` (`Flare` / `Sunburst` — required when using Responses API or Batch API), plus legacy `gpt-image-2` notes.
 
-If the user named a model — confirm and proceed. If not — pick using the table in `models.md`, then state your choice in the output header.
+If the user named a specific model or version — respect it and proceed with that version's rules. If not — pick using the table in `models.md`, then state your choice in the output header.
 
-### Step 2 — read **one** model file (the one you picked)
+### Step 2 — read **one** model file (the family you picked)
 
-- **Nano Banana** → [nano-banana.md](references/nano-banana.md)
-  NB3 (`gemini-nano-banana-3`) as primary default + NB2.1 / NB2 Lite / NBP lineup. Narrative scene formula + Photographer's Brief (NB3 understands camera/lens/film specs; NB2 ignored them). Four NB3 habits (Keep Clause, Unambiguous Target, Dual-Reinforce Modes, Branch 1–2 hops & Upscale last). Native 1K–8K + custom `WIDTHxHEIGHT`, extreme aspect ratios (`1:8`, `8:1`, `1:4`, `4:1`), Thinking levels (`minimal` / `medium` / `high`), Web + Image Search grounding, Video/PDF-to-image, up to 14 references, API rules.
+- **Nano Banana (`NB3` / `NB2.1` / `NB2` / `NB2 Lite` / `NBP`)** → [nano-banana.md](references/nano-banana.md)
+  Full lineup comparison and per-version rules. Narrative scene prose + Photographer's Brief (optics work on NB3; NB2 ignores lens numbers). Four NB3 habits (Keep Clause, Unambiguous Target, Dual-Reinforce Modes, Branch 1–2 hops & Upscale last). Extreme aspect ratios (`1:8`, `8:1`, `1:4`, `4:1`), resolutions `0.5K` (NB2) to `8K` (NB3) + custom `WIDTHxHEIGHT`, Thinking levels, Web + Image Search grounding, Video/PDF-to-image, up to 14 references, API limits.
 
-- **GPT Image 2.5** → [gpt-image.md](references/gpt-image.md)
-  5-slot template (Scene / Subject / Important Details / Use Case / Constraints). Anti-slop banned-words list. `quality: low / medium / high / xhigh / max` as a deliberate fidelity lever. Size constraints (multiples of 16, max 3:1, up to 4K 3840×2160). Two-column edit logic (Change / Preserve / Constraints). Up to 16 reference images with explicit roles.
+- **GPT Image (`2.6` & `2.5` Flare / Sunburst)** → [gpt-image.md](references/gpt-image.md)
+  5-slot template (Scene / Subject / Important Details / Use Case / Constraints). Anti-slop banned-words list. Separate `quality` (`low`–`max`) and `complexity` (`low` / `medium` / `high` on 2.6) levers. Native `svg` and looping `gif` (`2`–`16` frames) on 2.6. Markup-guided edits (transparent PNG overlay on 2.5 & 2.6) and two-column edit logic (Change / Preserve / Constraints). Size limits (multiples of 16, max 3:1, up to 4K `3840x2160`). Up to 16 reference images with explicit roles. When to stay on 2.5 (Responses API / Batch API).
 
 Read the model file every time: the prompt syntax depends on it.
 
 ### Step 3 — always read after the model file → [golden-rules.md](references/golden-rules.md)
 
-Universal rules that apply to both models: start with a verb, positive framing, hex colors, quote text, edit don't re-roll, one change per iteration, reference images.
+Universal rules that apply to both families: start with a verb, positive framing, hex colors, quote text, edit don't re-roll, one change per iteration, reference images, world-knowledge anchors.
 
 ### Step 4 — task-shaped reading (load only what matches the request)
 
 Pick zero or more, depending on what the user asked for:
 
-- **Transparent RGBA PNGs, layer decomposition (3–6 layers), parallax layers, object cutouts, editable layered SVG (`svg_layering`), 3-tier precision masks (doodles / binary PNG mask), 3D packaging wrap, font specimen swap, or direct 2K/4K/8K upsampling** → [layers-and-assets.md](references/layers-and-assets.md). Nano Banana 3 exclusive production workflows.
-- **Dense visual perception / computer vision maps** (zero-shot instance, semantic, referring/reasoning or box/point `[0, 1000]` segmentation masks; steerable monocular metric depth; camera-space 3D surface normals; occlusion removal; G-buffer relighting; 2.5D shader sheets) → [visual-perception.md](references/visual-perception.md). Nano Banana 3 exclusive RGB contracts + lossless PNG rules.
+- **Transparent RGBA PNGs, 3–6 layer PNG decomposition, parallax layers, object cutouts, layered editable SVG (`svg_layering`), 3-tier precision masks (doodles / binary PNG mask), 3D packaging wrap, font specimen swap, or direct 2K/4K/8K upsampling** → [layers-and-assets.md](references/layers-and-assets.md). Nano Banana 3 production workflows.
+- **Dense visual perception / computer vision maps** (zero-shot instance, semantic, referring/reasoning or box/point `[0, 1000]` segmentation masks; steerable monocular metric depth; camera-space 3D surface normals; occlusion removal; G-buffer relighting; 2.5D shader sheets) → [visual-perception.md](references/visual-perception.md). Nano Banana 3 RGB contracts + lossless PNG rules.
 - Text in image, infographic, diagram, multilingual rendering → [text-rendering.md](references/text-rendering.md)
 - Edit existing image (object removal, lighting swap, colorization, restoration, localization) → [editing.md](references/editing.md)
 - Character continuity across multiple images / panels → [characters.md](references/characters.md)
@@ -88,25 +92,27 @@ Universal element checklist (subject, context, action, environment, camera, ligh
 
 # Output format
 
-When you return the prompt, structure it like this:
+When you return the prompt, structure it like this (include only the optional settings relevant to the chosen model):
 
 ```
-Model: <nano-banana-3 | nano-banana-2.1 | nano-banana-2-lite | nano-banana-pro | gpt-image-2.5-flare | gpt-image-2.5-sunburst>
-Quality: <low | medium | high | xhigh | max>               (only for gpt-image-2.5)
-Thinking: <minimal | medium | high>                        (only for nano-banana)
+Model: <nano-banana-3 | nano-banana-2.1 | nano-banana-2 | nano-banana-2-lite | nano-banana-pro | gpt-image-2.6-flare | gpt-image-2.6-sunburst | gpt-image-2.5-flare | gpt-image-2.5-sunburst>
+Quality: <low | medium | high | xhigh | max>               (GPT Image only)
+Complexity: <low | medium | high>                          (GPT Image 2.6 only)
+Thinking: <minimal | medium | high>                        (Nano Banana only; always-on for NBP)
 Background: <auto | opaque | transparent>                  (when transparency or layers apply)
-Task: <svg_layering | upscale>                             (only for dedicated NB3 modes; omit for standard gen/edit/perception)
-MIME: <image/png>                                          (mandatory for transparency, layers, masks, and visual perception)
-Size / Ratio: <e.g. 2K 16:9, 1536×1024, or omit ratio on upscale>
+Output Format / MIME: <png | webp | jpeg | svg | gif>      (mandatory png for alpha/layers/masks/perception; svg/gif on GPT Image 2.6)
+Task: <svg_layering | upscale>                             (NB3 dedicated modes only)
+GIF: <frame_count (2-16), frame_duration_ms (default 200)> (GPT Image 2.6 GIF only)
+Size / Ratio: <e.g. 2K 16:9, 1536x1024, 512x512, or omit ratio on NB3 upscale>
 
 Prompt:
-<the prompt text, ready to copy — omit completely for task: upscale>
+<the prompt text, ready to copy — omit completely for NB3 task: upscale>
 
 Notes:
-- <anything you inferred or assumed because the user did not specify, plus API flags if needed>
+- <anything you inferred or assumed because the user did not specify, plus key API flags>
 ```
 
-For edits, also include an explicit keep/preserve contract (mandatory for gpt-image-2.5, and end every NB3 edit with a Keep Clause):
+For edits, also include an explicit keep/preserve contract (mandatory for GPT Image, and end every Nano Banana edit with a Keep Clause):
 
 ```
 Change: <one concrete thing>
@@ -118,9 +124,9 @@ Constraints: <no extra objects, no drift, ...>
 
 # Final response style
 
-Prefer: ready-to-copy prompts, hex colors, concrete materials, named compositions, model-specific syntax (5-slot for GPT Image 2.5, narrative prose + Keep Clause for Nano Banana 3, RGB contracts + lossless PNG for dense visual perception).
+Prefer: ready-to-copy prompts, hex colors, concrete materials, named compositions, model-specific syntax (5-slot for GPT Image, narrative prose + Keep Clause for Nano Banana, RGB contracts + lossless PNG for dense visual perception).
 
-Avoid: tag soup ("cool, modern, 4k"), vague praise ("stunning, epic, masterpiece" — actively hurts GPT Image 2.5), negative framing ("no people, no cars" — invert to positive, except explicit exclusions/removals), external comparisons ("like Apple ad" — describe visual properties instead), `"checkerboard"` / `"white background"` in transparent PNG prompts, or text/aspect-ratio on NB3 `task: "upscale"`.
+Avoid: tag soup ("cool, modern, 4k"), vague praise ("stunning, epic, masterpiece" — actively hurts GPT Image), negative framing ("no people, no cars" — invert to positive, except explicit exclusions/removals), external comparisons ("like Apple ad" — describe visual properties instead), `"checkerboard"` / `"white background"` in transparent PNG prompts, numerical lens specs in NB2/Lite prompts (works in NB3, ignored in NB2), or text/aspect-ratio on NB3 `task: "upscale"`.
 
 ---
 

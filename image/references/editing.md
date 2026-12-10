@@ -1,111 +1,114 @@
 # Image Editing
 
-Универсальные паттерны. Логика edit'а различается по моделям:
+Universal edit patterns across both model families. Execution logic differs by model:
 
-- **Nano Banana 3:** трёхступенчатая лестница правок — (1) текстовая правка + обязательный **Keep Clause** (`"Keep X identical. Change nothing else."`), (2) soft-mask разметка кругами/стрелками (лучше парой чистый + размеченный), (3) жёсткая бинарная PNG-маска (`base_image` + `mask`, до 2K). Плюс разбор сцены на 3–6 слоёв PNG и правки RGBA с сохранением альфы. См. [layers-and-assets.md](layers-and-assets.md).
-- **GPT Image 2.5:** двухколоночная логика **Change / Preserve / Constraints**. Preserve list повторять каждую итерацию, иначе drift. Опционально `mask_image_url` для точечных edit'ов. Сильная identity preservation. См. [gpt-image.md](gpt-image.md#editing--двухколоночная-логика).
+- **Nano Banana (`NB3` / `2.1` / `2` / `Pro`):** Three-tier ladder on NB3 — (1) conversational prompt + mandatory **Keep Clause** (`"Keep X identical. Change nothing else."`), (2) soft-mask visual markup (circles/arrows; pass clean original + marked copy as two inputs to avoid ink bleed), (3) hard binary PNG mask (`base_image` + `mask`, up to 2K). Plus 3–6 layer PNG decomposition and alpha-preserving RGBA edits. See [layers-and-assets.md](layers-and-assets.md).
+- **GPT Image (`2.6` / `2.5`):** Two-column **Change / Preserve / Constraints** contract (repeat Preserve every turn to prevent drift). On 2.6, start focused edits at **`complexity: low`** to lock surrounding details. Supports transparent PNG **`markup` overlays** (2.5 & 2.6 Image API) or alpha-channel **`mask`**. See [gpt-image.md](gpt-image.md).
 
-Общее правило: **один edit за итерацию**, не пытайся менять всё разом. В сериях вариантов ветвись на 1–2 шага от утверждённого мастера, а не строй цепочку из 7–8 правок подряд (иначе детали мылятся).
+Universal discipline: **one edit per iteration** — never try to change everything at once. When making multiple variants, branch **1–2 hops from your approved master** instead of chaining 7–8 sequential edits (long chains soften detail).
 
 ## Object Removal
-```
+```text
 Remove [OBJECT] from this image.
 Fill with [LOGICAL REPLACEMENT] matching surroundings.
-Keep [PRESERVED ELEMENTS] exactly the same.
+Keep [PRESERVED ELEMENTS] exactly the same. Change nothing else.
 ```
 
 Examples:
-- "Remove tourists, fill with cobblestones"
-- "Remove car, extend street naturally"
+- `"Remove tourists, fill with cobblestones. Keep the facades, shadows, and lighting identical. Change nothing else."`
+- `"Remove car, extend street naturally. Keep the buildings, trees, and afternoon light identical. Change nothing else."`
 
 ## Object Addition
-```
+```text
 Add [OBJECT] to this image.
 Position: [LOCATION]
-Style: matching existing lighting
+Style: matching existing lighting and contact shadows
 Scale: [RELATIVE SIZE]
+Keep [PRESERVED ELEMENTS] unchanged. Change nothing else.
 ```
 
 ## Lighting Control
-```
+```text
 Change lighting to [NEW LIGHTING].
-Keep subject and composition same.
+Keep subject, geometry, and composition identical. Change nothing else.
 ```
 
 Vocabulary:
 - Golden hour / sunset / warm backlight
 - Overcast / soft / diffused
-- Night / dramatic / single source
+- Night / dramatic / single practical source
 - Rim lighting / silhouette
 
-## Seasonal/Weather
-```
+## Seasonal / Weather
+```text
 Turn scene into [SEASON/WEATHER].
-Keep architecture exactly same.
-Adjust: [snow/leaves/reflections/sky]
+Keep architecture and camera angle identical.
+Adjust: [snow / leaves / reflections / wet pavement / sky].
+Change nothing else.
 ```
 
 ## Colorization
 
 **Photo:**
-```
+```text
 Colorize this B&W photograph.
 Era-appropriate colors for [DECADE].
-Skin tones: natural, realistic
+Skin tones: natural, realistic, subtle film grain.
+Preserve original composition, faces, and lighting contrast.
 ```
 
 **Manga:**
-```
+```text
 Colorize this manga panel.
 Style: [vibrant anime / muted realistic]
-Effects: [glowing/neon] for energy elements
-Maintain: line art integrity
+Effects: [glowing / neon] for energy elements
+Maintain: exact ink line art integrity and lettering.
 ```
 
 ## Restoration
-```
+```text
 Restore this damaged photograph.
-Fix: [tears/scratches/fading/stains]
-Enhance: sharpness, contrast
-Preserve: original character and grain
+Fix: [tears / scratches / fading / stains]
+Enhance: sharpness, tonal contrast
+Preserve: original likeness, clothing details, and natural film grain.
 ```
 
 ## Localization
-```
-Translate all [SOURCE] text to [TARGET].
-Keep everything else same.
-Maintain: font style, sizing, position
+```text
+Translate all [SOURCE] text to [TARGET]:
+- "[ORIGINAL 1]" -> "[TRANSLATION 1]"
+- "[ORIGINAL 2]" -> "[TRANSLATION 2]"
+Maintain exact font style, sizing, color, and position.
+Keep everything else identical. Change nothing else.
 ```
 
 Cultural adaptation:
-```
+```text
 Localize this [ORIGINAL] ad to [TARGET MARKET].
 Background: [NEW LOCATION]
-Translate: text to [LANGUAGE]
-Keep: brand elements, core composition
+Translate: text to [LANGUAGE] (quote every string)
+Keep: brand elements, product packaging, and core composition.
 ```
 
-## Physics-Aware
-
-NBP understands materials:
-```
+## Physics-Aware Material Edits
+```text
 Fill this glass with [LIQUID].
-Add: refraction, meniscus, condensation
-Match: existing lighting
+Add: realistic refraction, meniscus, and light condensation.
+Match: existing lighting and reflections. Keep everything else unchanged.
 ```
 
-```
+```text
 Add [MATERIAL] texture to [SURFACE].
-Properties: [matte/glossy], [rough/smooth]
+Properties: [matte / glossy / satin], [rough / smooth].
+Keep geometry, shadows, and surrounding scene identical.
 ```
 
 ## Conversational Refinement
 
-After initial edit:
-- "Make it warmer"
-- "Increase contrast"
-- "Soften the edges"
-- "Add more detail to shadows"
+After an initial edit, make single small nudges:
+- `"Make the lighting slightly warmer. Change nothing else."`
+- `"Increase contrast in the shadows only. Keep framing and colors unchanged."`
+- `"Soften background bokeh slightly while keeping the subject razor-sharp."`
 
 ---
 

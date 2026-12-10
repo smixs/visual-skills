@@ -1,13 +1,13 @@
 # Text Rendering & Infographics
 
-Универсальные стили, layout-типы, примеры. Применимо к обеим моделям, но детали рендера расходятся:
+Universal styles, layout types, and examples across both model families. Rendering mechanics differ by model:
 
-- **Nano Banana 3:** SOTA по 100+ языкам, multi-language в одном кадре, можно называть шрифты или передавать картинку-образец шрифта (`type specimen` как `Image 2`), а для макетов с **живым редактируемым текстом** — режим `task: "svg_layering"` (возвращает векторный SVG с `<text>` + `<g>` группами). Для мелкого текста и перевода на изогнутой упаковке ставь `2K` + `thinking_level: "high"`. См. [nano-banana.md](nano-banana.md) и [layers-and-assets.md](layers-and-assets.md).
-- **GPT Image 2.5:** EXACT TEXT в `"..."` или ALL CAPS, добавляй «no extra words / no duplicate text», для мелкого текста — `quality: high`. Сильнее по строгому Color/Font Control. См. [gpt-image.md](gpt-image.md).
+- **Nano Banana (`NB3` / `2.1` / `2` / `Pro`):** SOTA across 100+ languages, multi-language in one frame. Name fonts directly or pass a font **type-specimen image** as `Image 2`. For dense copy or curved-packaging localization, use `2K` + `thinking_level: "high"`. For **live editable text**, use NB3 `task: "svg_layering"` (returns editable `<text>` + `<g>` groups + embedded photo layers). See [nano-banana.md](nano-banana.md) and [layers-and-assets.md](layers-and-assets.md).
+- **GPT Image (`2.6` / `2.5`):** Quote `"EXACT TEXT"` or ALL CAPS, add `"render exactly once, no extra text, no duplicate text"`, use `quality: high` (or `xhigh` for print-ready small type) and `complexity: high` on 2.6 for dense multi-label layouts. For clean vector logos/marks, use 2.6 `output_format: "svg"`. Strongest on strict Color/Font Control. See [gpt-image.md](gpt-image.md).
 
 ## Prompt Structure
 
-```
+```text
 Create an educational infographic about [TOPIC].
 Target Audience: [GRADE/LEVEL]
 Content: [SPECIFIC FACTS/SEQUENCE]
@@ -19,33 +19,33 @@ Format: [ASPECT RATIO]
 
 ## Visual Styles
 
-**Educational/Friendly:**
+**Educational / Friendly:**
 - Paper Cutout: construction paper collage look
-- Claymation/Plasticine: 3D tactile, Wallace & Gromit style
-- Kawaii/Cute Vector: rounded edges, pastel colors
+- Claymation / Plasticine: 3D tactile, Wallace & Gromit style
+- Kawaii / Cute Vector: rounded edges, pastel colors
 - Storybook Watercolor: soft painted textures
 - Chalkboard Art: white chalk on green/black
 - Pixel Art (8-Bit): retro gaming nostalgia
 
-**Technical/Professional:**
+**Technical / Professional:**
 - Isometric 3D: video game map style, processes
-- Blueprint/Schematic: white lines on blue
+- Blueprint / Schematic: white lines on blue
 - Da Vinci Notebook: renaissance sketch, scientific
 - UI/UX Wireframe: app blueprint style
 - Dashboard: analytics screen with numbers
 
 **Stylized:**
-- Cyberpunk/Neon: dark + bright neon accents
-- Graphic Novel/Comic Book: bold outlines, flat colors
+- Cyberpunk / Neon: dark + bright neon accents
+- Graphic Novel / Comic Book: bold outlines, flat colors
 - Vintage Science Poster: muted, aged paper, fine lines
 - Pop Art (Warhol): high contrast, bold, dots
-- Corporate Memphis/Flat Art: tech company style
+- Corporate Memphis / Flat Art: tech company style
 
 **Specialized:**
-- Subway/Transit Map: journey, connections
+- Subway / Transit Map: journey, connections
 - IKEA Manual: wordless step-by-step
 - Knolling (Flat Lay): objects at 90° angles, overhead
-- Origami/Paper Folding: geometric, clean
+- Origami / Paper Folding: geometric, clean
 
 ## Layout Types
 
@@ -63,11 +63,11 @@ Format: [ASPECT RATIO]
 **Hierarchical:**
 - Pyramid: foundation to peak (Maslow, food pyramid)
 - Funnel: filtering process (bill→law, sales)
-- Iceberg: visible vs invisible (10% above, 90% below)
+- Iceberg: visible vs. invisible (10% above, 90% below)
 
-**Radial/Connected:**
+**Radial / Connected:**
 - Hub and Spoke: core topic + attributes
-- Tree/Branching Map: genealogy, taxonomy
+- Tree / Branching Map: genealogy, taxonomy
 - Concentric Circles: layers (Earth, proximity)
 
 **Grid-Based:**
@@ -84,37 +84,37 @@ Format: [ASPECT RATIO]
 
 ## Examples
 
-**Science - Water Cycle:**
-```
-Create educational infographic for Elementary Science.
+**Science — Water Cycle:**
+```text
+Create an educational infographic for Elementary Science.
 Topic: The Water Cycle.
 Content: Evaporation, Condensation, Precipitation, Collection.
 Visual Style: Bright, colorful, 3D claymation style.
 Layout: Circular flow diagram with arrows clockwise.
 ```
 
-**History - Timeline:**
-```
-Create educational infographic for High School History.
+**History — Timeline:**
+```text
+Create an educational infographic for High School History.
 Topic: Timeline of Ancient Egypt.
 Content: Old Kingdom (Pyramids), Middle Kingdom (Arts), New Kingdom (Tutankhamun).
 Visual Style: Papyrus texture, hieroglyphic icons, gold/sand palette.
 Layout: S-curve roadmap flowing top to bottom.
 ```
 
-**Literature - Iceberg:**
-```
-Create educational infographic for Sociology class.
-Topic: Surface Culture vs Deep Culture.
+**Literature — Iceberg:**
+```text
+Create an educational infographic for Sociology class.
+Topic: Surface Culture vs. Deep Culture.
 Content: Above water (Food, Flags, Festivals). Below water (Body Language, Beliefs, Etiquette).
 Visual Style: Paper Cutout Style, textured construction paper.
 Layout: Iceberg diagram, tip = 10%, submerged = 90%.
 ```
 
-**Comparison - Matrix:**
-```
-Create educational infographic for Elementary Science.
-Topic: Inner vs Outer Planets.
+**Comparison — Matrix:**
+```text
+Create an educational infographic for Elementary Science.
+Topic: Inner vs. Outer Planets.
 Content: Compare across Surface Type, Size, Rings.
 Visual Style: Kawaii/Cute Vector, pastel colors.
 Layout: Comparison Matrix grid.
@@ -122,34 +122,35 @@ Layout: Comparison Matrix grid.
 
 ## Text-First Hack
 
-For complex text in images, generate text FIRST, then ask for the image:
-1. Ask the model to write/refine the text content
-2. Then ask for an image with that exact text
+For dense or complex copy, generate the text FIRST, then ask for the image:
+1. Draft and verify the exact copy, numbers, and hierarchy.
+2. Quote every string verbatim in the image prompt.
 
-This produces sharper, more accurate typography than cramming everything in one prompt.
+This produces sharper, cleaner typography than inventing copy and layout simultaneously.
 
 ## Font Control
 
-Describe typography style or name the font directly:
-- "Bold, white, sans-serif font"
-- "Century Gothic 12px font"
-- "Flowing, elegant Brush Script"
-- "Heavy, blocky Impact font"
-- "Thin, minimalist Century Gothic"
+Describe typography style, name standard/web fonts, or attach a type specimen:
+- `"Bold, white, sans-serif font"`
+- `"Google Sans Display, warm white (#FAF5EE)"`
+- `"Century Gothic 12px font"`
+- `"Flowing, elegant Brush Script"`
+- `"Heavy, blocky Impact font"`
+- **NB3 Specimen swap:** `"Re-set only the headline words 'NEXT' and 'RISE' in image 1 to match the slab-serif specimen in image 2."`
 
 ## Multilingual / Localization
 
-Supports 10+ languages. Two approaches:
+Supports 100+ languages. Three approaches:
 
-**Direct:** Write prompt in target language, text renders in that language.
+**Direct:** Write prompt in target language so text renders natively.
 
-**Translate:** Write prompt in one language, specify target:
-```
-Create this product ad. Render all text in Korean.
+**Translate:** Write prompt in one language and quote every translated string (critical for brand/product terms):
+```text
+Localize all English text on this slide into Spanish ("PLATAFORMA CLOUD · 2026", "LANZA MÁS RÁPIDO. CERO CAÍDAS."). Keep layout, typography weight, and imagery identical. Change nothing else.
 ```
 
 **Multi-language in one image:**
-```
+```text
 Line 1: "GLOW" in Brush Script
 Line 2: "10% OFF" in Impact font
 Line 3: "Your First Order" in Century Gothic
@@ -158,17 +159,9 @@ Then translate all text into Korean and Arabic.
 
 ## Tips
 
-**Provide your own content:**
-- Paste article text, video transcript, your notes
-- More accurate than relying only on search
-
-**Sketch-to-Image:**
-- Draw messy layout sketch on paper
-- Upload with prompt: "Use layout from attached image"
-
-**Iterative editing:**
-- "Leave everything else exactly the same, but change [X]"
-- Annotate downloaded image, upload back as reference
+- **Provide your own content:** paste article excerpts, video transcripts, or attach a PDF/YouTube link (Nano Banana) — more accurate than search alone.
+- **Sketch-to-Image:** draw a messy layout sketch on paper and upload with `"Follow the exact layout from attached image."`
+- **Iterative editing:** `"Leave everything else identical, change only [X]. Change nothing else."`
 
 ---
 

@@ -1,86 +1,91 @@
-# Model Selection — Nano Banana 3 vs GPT Image 2.5
+# Model Selection — Nano Banana vs. GPT Image
 
-Skill пишет промпты под две семьи моделей. Они мыслят по-разному — выбор модели меняет структуру промпта и доступные производственные режимы.
+This skill writes prompts for two model families — **Nano Banana** (Google Gemini: `NB3`, `NB2.1`, `NB2`, `NB2 Lite`, `NBP`) and **GPT Image** (OpenAI: `2.6` and `2.5` `Flare` / `Sunburst`). Both families are actively used across versions; pick the exact family and tier that fits the task, API surface, and budget.
 
-## TL;DR
+## TL;DR — Task-to-Model Router
 
-| Задача | Модель |
-|--------|--------|
-| **Универсальный default** (фото, дизайн, текст, правки, консистентность) | **Nano Banana 3** (`gemini-nano-banana-3`) |
-| **Слои (3–6 PNG), параллакс-задники, разбор постера/фото** | **Nano Banana 3** (только NB3) |
-| **Редактируемый векторный SVG с живым текстом** | **Nano Banana 3** (`task: "svg_layering"`) |
-| **Прозрачные RGBA-вырезки, стикеры, обтравка с сохранением альфы** | **Nano Banana 3** (`background: "transparent"`) |
-| **Компьютерное зрение (сегментация, depth-карты, 3D-нормали)** | **Nano Banana 3** (lossless PNG, см. [visual-perception.md](visual-perception.md)) |
-| **Прямой апскейл до 2K / 4K / 8K** | **Nano Banana 3** (`task: "upscale"`) |
-| **Жёсткие правки по бинарной PNG-маске или дудлам/стрелкам** | **Nano Banana 3** (или **GPT Image 2.5 Sunburst**) |
-| **Реальное место / объект / живые данные (Web + Image Search grounding)** | **Nano Banana 3** (или NB2.1) |
-| **Видео или PDF как вход (превью, инфографика, слайд из видео/PDF)** | **Nano Banana 3** (или NB2.1) |
-| **Экстремальные пропорции (1:8, 8:1, 1:4, 4:1)** | **Nano Banana 3** (у GPT Image 2.5 лимит 3:1) |
-| **Длинные серии правок (5–8 ходов) и консистентность персонажа/товара** | **Nano Banana 3** (держит лучше по бенчмаркам Dec 2026) |
-| **Строгий цветовой бренд-контроль и точный подбор гарнитур** | **GPT Image 2.5 Sunburst** (в бенчмарках сильнее по Color/Font Control) |
-| **Плотный UI-макет / продуктовый скриншот с жёсткой 5-слотовой сеткой** | **GPT Image 2.5** (`quality: high` / `xhigh`) |
-| **Сильная стилизация / иллюстративный арт (бюджетнее)** | **Nano Banana 2.1** (в бенчмарках выше по Stylization) |
-| **Дешёвые массовые батчи / черновики** | **GPT Image 2.5 Flare** (`quality: low`, ~$0.01) или **Nano Banana 2 Lite** / **NB3 Batch 1K** (~$0.017) |
-| **15–16 референсов в одном кадре** | **GPT Image 2.5** (до 16; у NB3 лимит 14) |
-| **Interleaved текст + картинки (истории/гайды) или 3 явных style-рефа** | **Nano Banana Pro** (`gemini-3-pro-image`) |
+| Task | Best Model |
+|------|------------|
+| **General default** (photoreal, design, text, edits, consistency) | **Nano Banana 3** (`gemini-nano-banana-3`) or **GPT Image 2.6** (`flare` / `sunburst`) |
+| **3–6 PNG layer decomposition & text-to-parallax layers** | **Nano Banana 3** *(exclusive)* |
+| **Editable layered SVG with embedded high-res photo layers** | **Nano Banana 3** (`task: "svg_layering"`) |
+| **Clean standalone vector SVG (logos, icons, flat marks)** | **GPT Image 2.6** (`output_format: "svg"`) or **Nano Banana 3** (`svg_layering`) |
+| **Looping animated GIFs (2–16 frames, mascots, reactions)** | **GPT Image 2.6** (`output_format: "gif"`) *(exclusive)* |
+| **Transparent RGBA cutouts & alpha-preserving edits** | **Nano Banana 3** (`background: "transparent"`) or **GPT Image 2.6** |
+| **Dense visual perception (segmentation, metric depth, 3D normals)** | **Nano Banana 3** *(exclusive — lossless PNG, see [visual-perception.md](visual-perception.md))* |
+| **Direct lossless-composition upsampling to 2K / 4K / 8K** | **Nano Banana 3** (`task: "upscale"`) *(exclusive)* |
+| **Markup-guided edits (drawn circles / overlays)** | **Nano Banana 3** (2-image clean+marked) or **GPT Image 2.6 / 2.5** (`markup` PNG overlay) |
+| **Hard binary PNG mask edits** | **Nano Banana 3** (`base_image` + `mask`, up to 2K) or **GPT Image 2.6 / 2.5** (alpha mask) |
+| **Real places, species, or live data (Web + Image Search grounding)** | **Nano Banana 3** / **NB2.1** / **NB2** |
+| **Video (MP4 / YouTube) or PDF as input** | **Nano Banana 3** / **NB2.1** / **NB2** / **NB2 Lite** |
+| **Extreme aspect ratios (`1:8`, `8:1`, `1:4`, `4:1`)** | **Nano Banana 3** / **NB2.1** / **NB2** *(GPT Image max is 3:1)* |
+| **Strict brand Color Control & Font Control / 5-slot UI mockups** | **GPT Image 2.6 Sunburst** (or **2.5 Sunburst**) |
+| **Fastest interactive iterations (~6s at `quality: low`)** | **GPT Image 2.6 Flare** (`quality: low`, `complexity: low`) |
+| **Responses API or OpenAI Batch API workflows** | **GPT Image 2.5** (`flare` / `sunburst`) *(2.6 is Image API only)* |
+| **Strong stylization / lower-cost everyday 1K–4K Gemini runs** | **Nano Banana 2.1** (`gemini-nano-banana-2.1`) |
+| **Ultra-cheap `0.5K` (512px) exploratory drafts** | **Nano Banana 2** (`gemini-3.1-flash-image`) *(only NB with 0.5K)* |
+| **Fast 1K Gemini drafts (~4s)** | **Nano Banana 2 Lite** (`gemini-3.1-flash-lite-image`) or **NB3 Batch 1K** |
+| **15–16 reference images in one frame** | **GPT Image 2.6 / 2.5** (up to 16; Nano Banana max is 14) |
+| **Interleaved text + images (stories/guides) or 3 explicit style refs** | **Nano Banana Pro** (`gemini-3-pro-image`) |
 
-> **Nano Banana:** **NB3** (`gemini-nano-banana-3`, декабрь 2026) — основной default; **NB2.1** (`gemini-nano-banana-2.1`) — более дешёвый рабочий тир до 4K (силён в стилизации); **NB2 Lite** (`gemini-3.1-flash-lite-image`) — быстрый 1K-драфт; **NBP** (`gemini-3-pro-image`) — interleaved-вывод и 3 style-рефа. Legacy NB (`2.5-flash-image`) и старый NB2 (`3.1-flash-image`) — только для миграции (у NB2 осталась уникальная опция `0.5K`).
->
-> **GPT Image 2.5:** **Flare** (`gpt-image-2.5-flare`) — быстрый default (~50% ниже латентность); **Sunburst** (`gpt-image-2.5-sunburst`) — кампейн-качество, строгий Color/Font Control и precision-edits. Промпт-правила одинаковые.
+## Full Model Lineups (Keep Older Versions Accessible)
 
-## Когда что выигрывает (по фактам и бенчмаркам Dec 2026)
+### Nano Banana Family (Google)
+- **Nano Banana 3** (`gemini-nano-banana-3`, Dec 2026) — Flagship default: native alpha, 3–6 PNG layers, layered SVG, hard masks, 8K direct upsampling, dense visual perception, Web+Image grounding, video/PDF input.
+- **Nano Banana 2.1** (`gemini-nano-banana-2.1`) — Lower-cost everyday 1K–4K tier (`minimal` / `medium` / `high` thinking), strong stylization (1098 Elo vs. NB3 1040 on DeepMind's eval), no layers/alpha/SVG/8K.
+- **Nano Banana 2** (`gemini-3.1-flash-image`) — Previous-gen workhorse; still useful as the **only Nano Banana tier with `0.5K` (`512px`)** ultra-cheap drafts.
+- **Nano Banana 2 Lite** (`gemini-3.1-flash-lite-image`) — Fastest 1K-only draft model (~4s); no search grounding or multi-reference consistency.
+- **Nano Banana Pro** (`gemini-3-pro-image`) — Always-on `high` thinking; still useful for **interleaved text+image** generation and up to **5 character + 3 dedicated style references**.
 
-### Nano Banana 3 выигрывает в
-- **Производственные ассеты и слои.** Разбор на 3–6 PNG-слоёв (Elo 1109 vs 997 у Sunburst), редактируемый Layered SVG (1093 vs 994), нативная альфа с редактированием без потери канала, прямой апскейл до 8K (~67 МП).
-- **Консистентность и многоходовые правки.** Character Consistency (1053 vs 1016), Product Consistency (1053 vs 1003), Precise Edit (0.824 vs 0.794), Mask/Ink Editing (1072 vs 1065).
-- **Promptable Dense Visual Perception.** Zero-shot 2D-сегментация (бьёт SAM 3 / HQ-SAM на 6 бенчмарках), управляемая метрическая глубина и 3D-нормали в одном API-вызове.
-- **Text Rendering & World Knowledge.** По Model Card Dec 2026: Text Rendering 0.716 vs 0.652, World Knowledge 0.776 vs 0.738, Agentic Thinking 0.601 vs 0.450 — плюс Web Search и Image Search grounding, плюс видео/PDF на вход.
-- **Экстремальные пропорции и кастомные размеры.** От `1:8` до `8:1` + точные `WIDTHxHEIGHT` (шаг 32px, до 2048×2048).
+### GPT Image Family (OpenAI)
+- **GPT Image 2.6 Flare** (`gpt-image-2.6-flare`, Nov 2026) — Fast default (~50% faster, down to ~6s at `quality: low`), adds `complexity`, native `svg`, looping `gif`, and `markup` overlay edits. Image API only (`generations` / `edits`).
+- **GPT Image 2.6 Sunburst** (`gpt-image-2.6-sunburst`, Nov 2026) — Base flagship for dense detail, layout precision, and edit consistency; same new 2.6 features and same token rates as Flare. Image API only.
+- **GPT Image 2.5 Flare & Sunburst** (`gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`, Sep 2026) — Same token pricing and 5-slot prompting rules as 2.6, supports `markup` overlays, and **remains required for Responses API tool calls and Batch API**.
+- **GPT Image 2** (`gpt-image-2`) — Legacy migration tier; `gpt-image-1` / `1.5` / `1-mini` / `chatgpt-image-latest` / `dall-e-*` are retired or deprecated.
 
-### GPT Image 2.5 выигрывает в
-- **Строгий Color Control и Font Control.** По официальной Model Card DeepMind (Dec 2026), Sunburst обходит NB3 в Color Control (1146 vs 1033) и слегка в Font Control (1045 vs 1034).
-- **Структурированный 5-slot контракт и UI-макеты.** Предсказуемая иерархия для плотных продуктовых скриншотов и бренд-полиграфии с «EXACT TEXT … exactly once».
-- **Гранулярный рычаг `quality`.** Пять ступеней (`low` / `medium` / `high` / `xhigh` / `max`) — на `low` стоит ~$0.01/img, дешевле любого NB на одиночном запросе.
-- **До 16 референсов** (против 14 у Nano Banana) без разделения лимита на 10 объектов + 4 персонажа.
+## Where Each Family Wins (Verified Facts & Benchmarks)
 
-### Где обе модели одинаково сильны
-- Фотореалистичные портреты и editorial-съёмка (у обеих важен [de-slop.md](de-slop.md)).
-- Продуктовые кадры на нейтральном или прозрачном фоне.
-- Минималистичные постеры и рекламные макеты.
+### Nano Banana 3 wins on
+- **Production layers & compositing.** 3–6 full-canvas registered PNG layers (Elo 1109 vs. 997 for GPT-Image-2.5 Sunburst), layered SVG with embedded high-res photo rasters (1093 vs. 994), direct upsampling up to **8K** (~67 MP).
+- **Character & product consistency across long chains.** Character Consistency (1053 vs. 1016), Product Consistency (1053 vs. 1003), Precise Edit (0.824 vs. 0.794), World Knowledge (0.776 vs. 0.738), Agentic Thinking (0.601 vs. 0.450).
+- **Promptable Dense Visual Perception.** Zero-shot 2D segmentation (beats SAM 3 / HQ-SAM across 6 benchmarks), steerable metric depth, and 3D surface normals via plain text + lossless PNG.
+- **Multimodal inputs & extreme ratios.** Live Web + Image Search grounding, Video/PDF inputs, and `1:8`–`8:1` aspect ratios.
 
-## Различия в синтаксисе промпта
+### GPT Image 2.6 / 2.5 wins on
+- **Looping animated GIFs.** Native 2–16 frame GIF generation and editing (`output_format: "gif"`), turning a prompt or sketch directly into an animated mascot, reaction, or storyboard loop.
+- **Standalone vector SVGs & decoupled `complexity`.** Clean vector path SVGs (`output_format: "svg"` with optional `svg.reasoning.effort`), plus independent `complexity` (`low` / `medium` / `high`) vs. `quality` (`low`–`max`) tuning so focused edits stay fast and locked at `complexity: low`.
+- **Strict Color Control, Font Control & UI layouts.** On DeepMind's Dec 2026 Model Card, GPT-Image-2.5 Sunburst still edges out NB3 on Color Control (1146 vs. 1033) and Font Control (1045 vs. 1034); 2.6 adds faster Flare turnaround (~6s at `low`) and strong ad/dashboard label reproduction.
+- **Up to 16 reference images** without Nano Banana's 10-object / 4-character split, and **Responses API / Batch API** integration on 2.5.
 
-| Аспект | Nano Banana 3 | GPT Image 2.5 |
-|--------|---------------|---------------|
-| Стиль промпта | Связная проза (1–2 параграфа) + Keep Clause | 5-slot с явными лейблами секций |
-| Камера / линза / плёнка | **NB3 понимает Photographer's Brief** (6x7, 24mm/50mm/85mm/105mm, film stock) и меняет фокусное между ходами. *(NB2 игнорил числа — для NB2 описывай словами.)* | «50mm feel» как high-level look |
-| «Stunning/epic/masterpiece» | Лишний шум, заменяй на физические детали | **Anti-slop**: активно ухудшает результат |
-| Text in image | `"..."` в кавычках + имя шрифта/образец + `2K` + `thinking_level: high` (или `svg_layering`) | `"..."` или ALL CAPS + «exactly once / no extra text» + `quality: high` |
-| Negative framing | Позитив; негативы допустимы для исключений («no logos, no watermarks») и удалений | Позитив + жёсткий слот `Constraints` |
-| Сложные сцены | Пошаговая проза, JSON для 5+ элементов или разбиение на слои | 5-slot template со секциями |
-| Edit | 3 уровня: Keep Clause («Keep X identical. Change nothing else.») → дудлы/стрелки → бинарная PNG-маска | «Change / Preserve / Constraints» — повторять preserve каждый ход |
-| Множественные референсы | До 14 (до 10 объектов + до 4 персонажей), нумеровать роли | До 16, индексировать с ролью («Image 1: base», «Image 2: jacket») |
-| Режимы качества / глубины | `thinking_level`: `minimal` / `medium` (default) / `high` | `quality`: `low` / `medium` (default) / `high` / `xhigh` / `max` |
+## Prompt Syntax Differences
 
-## Стоимость (ориентир, API)
+| Aspect | Nano Banana (`NB3` / `2.1` / `2` / `Pro`) | GPT Image (`2.6` / `2.5`) |
+|--------|-------------------------------------------|---------------------------|
+| Prompt style | Narrative prose (1–2 paragraphs) + Keep Clause | Labeled 5-slot template (Scene / Subject / Important Details / Use Case / Constraints) |
+| Camera / lens specs | **NB3 understands Photographer's Brief** (`6x7`, `24mm`/`50mm`/`85mm`/`105mm`, film stock). **NB2/Lite ignore numbers** — describe optical look in words. | High-level look (`50mm feel`, natural grain) |
+| "Stunning / epic / masterpiece" | Noise — replace with physical facts | **Anti-slop**: actively degrades output |
+| Text in image | Quoted `"..."` + font name or type-specimen ref + `2K` + `thinking_level: high` (or `svg_layering`) | Quoted `"..."` or ALL CAPS + `"exactly once, no extra text"` + `quality: high` |
+| Negative framing | Positive framing; negatives work for exclusions (`no logos, no watermarks`) and removals | Positive framing + explicit `Constraints` slot |
+| Complex scenes | Step-by-step prose, JSON for 5+ elements, or layer decomposition | 5-slot sections + `complexity: high` (on 2.6) |
+| Editing | Keep Clause (`"Keep X identical. Change nothing else."`) → 2-image visual markup → binary PNG mask (NB3) | `Change / Preserve / Constraints` (repeat Preserve every turn) + `complexity: low` (on 2.6) + `markup` overlay or alpha `mask` |
+| Multi-reference | Up to 14 (10 objects + 4 characters on NB3/2.1/2; 6 + 5 + 3 style on NBP) | Up to 16, indexed with explicit roles |
+| Quality / planning levers | `thinking_level`: `minimal` / `medium` / `high` + `image_size` (`0.5K`–`8K`) | `quality`: `low` / `medium` / `high` / `xhigh` / `max` + `complexity`: `low` / `medium` / `high` (2.6) |
 
-| Модель | Цена (Standard) | Batch (−50%) | Заметки |
-|--------|-----------------|--------------|---------|
-| **Nano Banana 3 (1K)** | **$0.0336/img** (1 120 tok) | $0.0168/img | Default. Черновики, итерации |
-| **Nano Banana 3 (2K)** | **$0.0504/img** (1 680 tok) | $0.0252/img | Рекомендуется для плотного текста, слоёв, SVG и perception |
-| **Nano Banana 3 (4K)** | **$0.113/img** (3 780 tok) | $0.0567/img | Печать, hero-ассеты |
-| **Nano Banana 3 (8K)** | **$0.3402/img** (11 340 tok) | $0.1701/img | ~67 МП. Делать через `task: "upscale"` от ≥2K |
-| Nano Banana 2 Lite | ~$0.034/img | — | Только 1K, ~4 сек, без grounding и мульти-рефов |
-| Nano Banana Pro | ~$0.15/img | — | Interleaved текст+картинки, до 3 style-рефов |
-| GPT Image 2.5 (`low`) | ~$0.01/img (1K) | — | Самые дешёвые превью и массовые батчи |
-| GPT Image 2.5 (`medium`) | ~$0.024/img (1K) | — | Default для GPT Image |
-| GPT Image 2.5 (`high`) | ~$0.09/img (1K) | — | Тонкий текст, brand-sensitive, photorealism |
-| GPT Image 2.5 (`xhigh`) | ~$0.16/img (1K) | — | Тонкие текстуры, print-ready |
-| GPT Image 2.5 (`max`) | ~$0.36/img (1K) | — | Максимальная fidelity, только по конкретной нужде |
+## Cost Reference (API)
 
-*Thinking-токены NB3 тарифицируются отдельно по ставке текстового вывода ($7.50 / 1M Standard); у `task: "upscale"` thinking-токенов 0.*
+| Model | Standard Cost | Notes |
+|-------|---------------|-------|
+| **Nano Banana 3 (1K)** | **$0.0336/img** (1,120 tok) | Batch −50% ($0.0168). Default drafts & edits |
+| **Nano Banana 3 (2K)** | **$0.0504/img** (1,680 tok) | Batch −50% ($0.0252). Recommended for dense text, layers, SVG, perception |
+| **Nano Banana 3 (4K)** | **$0.113/img** (3,780 tok) | Batch −50% ($0.0567). Print & hero assets |
+| **Nano Banana 3 (8K)** | **$0.3402/img** (11,340 tok) | Batch −50% ($0.1701). ~67 MP; upscale from ≥2K |
+| Nano Banana 2 Lite | ~$0.034/img | 1K only, ~4s |
+| Nano Banana Pro | ~$0.15/img | Interleaved output, up to 3 style refs |
+| **GPT Image 2.6 & 2.5** | **$30 / 1M output tok** ($5 text in, $8 image in) | Same token rates for Flare & Sunburst (2.6 and 2.5). Typical 1K image: ~$0.01 (`low`), ~$0.024 (`medium`), ~$0.05–$0.09 (`high`), ~$0.16 (`xhigh`), ~$0.36 (`max`). No Batch discount on 2.6 yet. |
 
-> Скилл сам не запускает генерацию — выдаёт промпт. Модель, thinking/quality, background/task и размер указываем в шапке рядом с промптом.
+*NB3 thinking tokens bill separately at text output rates ($7.50 / 1M Standard); `task: "upscale"` bills 0 thinking tokens. GPT Image 2.6 `complexity` and `markup` carry no separate fee; `output_format: "svg"` bills both the reference image tokens and SVG author tokens.*
+
+> This skill does not invoke generation — it outputs the prompt plus the exact model/parameter header.
 
 ---
 

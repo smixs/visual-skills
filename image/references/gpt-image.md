@@ -1,19 +1,26 @@
-# GPT Image 2.5 — Specific Rules
+# GPT Image — Specific Rules (2.6 & 2.5 Flare / Sunburst)
 
-Актуальное поколение OpenAI (сентябрь 2026). Две модели, единый API и единые правила промптинга:
+OpenAI's current GPT Image generation and editing models: **GPT Image 2.6** (released Nov 4, 2026) and **GPT Image 2.5** (Sep 2026). Both generations share the same 5-slot prompting syntax, 5-tier `quality` scale, size limits, and token pricing ($5/1M text in, $8/1M image in, $30/1M image out).
 
-| Модель | Model ID | Роль |
-|--------|----------|------|
-| **GPT Image 2.5 Flare** | `gpt-image-2.5-flare` | Default. Малая модель, оптимизирована на скорость; качество выше GPT Image 2 при ~50% меньшей латентности |
-| **GPT Image 2.5 Sunburst** | `gpt-image-2.5-sunburst` | Базовая модель, оптимизирована на качество: precision-edits, identity preservation, кампейн-креатив, продуктовая съёмка |
+## Model Lineup & When to Use Which Version
 
-Выбор: рутинная генерация и высокие объёмы → Flare; сложные многошаговые edits, критичное сохранение лиц/продуктов/лейблов → Sunburst. Рабочий паттерн: черновики на Flare, финальные деливераблы прогонять на Sunburst только там, где Flare не дотянул. GPT Image 2 и старше — migration-only, в новых промптах не использовать.
+| Model | Model ID | Endpoints | Role |
+|-------|----------|-----------|------|
+| **GPT Image 2.6 Flare** *(fast default)* | `gpt-image-2.6-flare` | Image API (`generations`, `edits`) | ~50% faster (down to ~6s at `quality: low`), adds `complexity`, native `svg`, looping `gif`, and `markup` overlay edits. Best for interactive iteration & high-volume ads |
+| **GPT Image 2.6 Sunburst** *(detail flagship)* | `gpt-image-2.6-sunburst` | Image API (`generations`, `edits`) | Base model for demanding detail, dense typography, layout precision, and edit consistency; same 2.6 features and same token price as Flare |
+| **GPT Image 2.5 Flare** | `gpt-image-2.5-flare` | Image API + **Responses API** + **Batch API** | Use when you need the Responses API tool or Batch API with fast turnaround; supports `markup` overlays |
+| **GPT Image 2.5 Sunburst** | `gpt-image-2.5-sunburst` | Image API + **Responses API** + **Batch API** | Use when you need the Responses API tool or Batch API with maximum edit precision; supports `markup` overlays |
+| **GPT Image 2** *(legacy)* | `gpt-image-2` | Image API / Responses | Migration-only. (`gpt-image-1`, `1.5`, `1-mini`, `chatgpt-image-latest`, and `dall-e-*` are retired/deprecated.) |
 
-## Структура промпта — 5 slots
+> **Selection rule:** Start with `2.6-flare` when speed matters, or `2.6-sunburst` when detail/layout/edit fidelity is critical (then test whether `2.6-flare` meets the bar at 2–3× faster turnaround). Stay on **`2.5-flare` / `2.5-sunburst`** whenever your integration runs through the **Responses API** or **Batch API** (2.6 is Image API only).
 
-GPT Image 2.5 сильнее всего реагирует на разделение по секциям. Для сложных запросов пиши лейблами, не сплошным текстом (офф. дока: «organize the prompt as scene, subject, details, and constraints, using labeled sections»). Формат при этом свободный — короткий промпт, параграф, JSON-подобная структура или теги работают одинаково; выбирай тот, который проще читать и обновлять.
+---
 
-```
+## Prompt Structure — 5 Slots
+
+GPT Image responds strongest to explicit labeled sections for non-trivial requests (official OpenAI docs: *"organize the prompt as scene, subject, details, and constraints, using labeled sections"*):
+
+```text
 Scene: location, time of day, background, environment
 Subject: primary focus — who or what is central
 Important Details: materials, textures, lighting, camera angle, mood, composition
@@ -21,11 +28,11 @@ Use Case: editorial, product mockup, UI, poster, infographic
 Constraints: what must NOT change/appear (no watermarks, preserve face, no extra text)
 ```
 
-> «The fifth slot is where most mediocre prompts fail silently.» Без явных constraints модель дрейфует.
+> The fifth slot (`Constraints`) is where mediocre prompts fail silently. Without explicit constraints, the model drifts.
 
-### Минимальный пример
+### Minimal Example
 
-```
+```text
 Scene: small Lisbon florist storefront at blue hour, wet cobblestones
 Subject: woman in navy apron locking the front door, half-turned to camera
 Important Details: warm interior glow spilling onto pavement, 50mm feel,
@@ -36,123 +43,155 @@ Constraints: no extra signage, no people in background, no text other than the s
 
 ## Anti-Slop Rules
 
-GPT Image 2.5 особенно чувствителен к качеству формулировок. Vague praise = деградация результата.
+GPT Image is especially sensitive to filler language — vague praise actively degrades visual craft.
 
-| ❌ Не пиши | ✅ Пиши |
-|-----------|---------|
-| stunning, incredible, epic, gorgeous, masterpiece | overcast daylight, brushed aluminum, chipped paint, 50mm feel |
-| «minimalist brutalist luxury photoreal» (стиль-теги) | «cream background, heavy black sans-serif, asymmetrical type block, one hero object, generous negative space» |
-| «как в Apple-рекламе» | конкретные визуальные факты |
-| мудовый язык, в котором тонут функциональные требования | прямое заявление: «image must contain a transit kiosk» |
+| Avoid | Write Instead |
+|-------|---------------|
+| `stunning`, `incredible`, `epic`, `gorgeous`, `masterpiece` | `overcast daylight`, `brushed aluminum`, `chipped paint`, `50mm feel` |
+| `"minimalist brutalist luxury photoreal"` (tag soup) | `"cream background, heavy black sans-serif, asymmetrical type block, one hero object, generous negative space"` |
+| `"like an Apple ad"` | concrete lighting, surface, and composition facts |
+| Moody prose that buries functional requirements | direct statement: `"image must contain a transit kiosk"` |
 
-## Quality Settings — пятиступенчатая шкала
+---
 
-`quality`: `low` · `medium` · `high` · `xhigh` · `max` (+ `auto`). Это **новая шкала**, не переименование трёх старых уровней GPT Image 2 — не переноси настройки один-в-один.
+## Quality vs. Complexity (Two Independent Levers on 2.6)
 
-| Setting | Когда |
-|---------|-------|
-| `low` | High-volume, превью, exploratory, latency-sensitive, draft |
-| `medium` | **Default starting point** |
-| `high` | Маленький/плотный текст, infographics, портреты, identity-sensitive edits, brand assets |
-| `xhigh` | Тонкие текстуры, насыщенные детальные сцены, print-ready ассеты |
-| `max` | Максимальная fidelity модели — только если `xhigh` не закрыл конкретное требование |
+### 1. `quality` — Rendering Detail & Fidelity (2.5 & 2.6)
 
-Методика офф. доки: стартуй с `medium`; не хватает — шаг вверх; хватает — проверь шаг вниз ради latency. `xhigh`/`max` только когда они закрывают конкретное невыполненное требование в рамках latency-бюджета. Меняй один параметр за раз: сначала quality, потом переписывание промпта.
+`quality`: `low` · `medium` · `high` · `xhigh` · `max` (+ `auto` default).
 
-## Размеры
+| Setting | When to Use |
+|---------|-------------|
+| `low` | High-volume, previews, latency-sensitive drafts (~6s on 2.6 Flare) |
+| `medium` | Everyday default starting point |
+| `high` | Small/dense text, infographics, portraits, identity-sensitive edits, brand assets |
+| `xhigh` | Fine textures, intricate scenes, print-ready deliverables |
+| `max` | Maximum fidelity — only when `xhigh` missed a concrete requirement |
 
-- Max edge: ≤3840px
-- Обе стороны: кратны 16
-- Aspect ratio: max 3:1 (long:short)
-- Total pixels: 655 360 – 8 294 400
-- `size: auto` или кастомный `WIDTHxHEIGHT`
+### 2. `complexity` — Planning Depth Before Rendering (2.6 Only, No Separate Fee)
 
-**Ходовые (из офф. доки):**
-- Portrait 1024×1536 · Landscape 1536×1024 · Square 1024×1024
-- 2K: 2048×2048, 2048×1152
-- 4K: 3840×2160 (landscape), 2160×3840 (portrait)
+`complexity`: `low` · `medium` · `high` (defaults to **`high`** when omitted on both 2.6 Flare and Sunburst).
 
-**`background`:** `auto` | `opaque` | `transparent` (для transparent — PNG или WebP, проверяй реальный alpha-канал, не «нарисованный» фон).
+- **`low`:** **Recommended for targeted edits** (swap background, change sign, recolor object) — faster and avoids unwanted creative changes outside the target.
+- **`medium`:** Balanced planning when layout is mostly specified.
+- **`high`** *(default)*: Dense text, complex multi-object relationships, and open-ended compositions where the model plans staging. Warning: higher complexity adds latency and can introduce unwanted changes on tight edits.
 
-> Экстрим вроде 1:8 / 8:1 GPT Image 2.5 НЕ умеет (лимит 3:1) — иди в Nano Banana.
+**Official tuning rule:** Change one lever at a time. If layout/placement is wrong, adjust `complexity` while keeping `quality` fixed. If layout is right but small text or texture is soft, raise `quality` at the same `complexity`.
+
+---
+
+## New Native Output Formats on GPT Image 2.6
+
+`output_format`: `"png"` (default) | `"webp"` | `"jpeg"` | **`"svg"`** (2.6 generations) | **`"gif"`** (2.6 generations & edits). `output_compression` (0–100) applies only to `jpeg` and `webp`.
+
+### 1. Native Vector SVG (`output_format: "svg"`, 2.6 Generations Only)
+
+Produces a true scalable `.svg` vector file (clean paths for logos, badges, icons, flat marks).
+- **Rules:** Generations only (not supported on `/images/edits`). Requires `n=1`. Supports `background: "transparent"`. **Omit** `stream`, `partial_images`, `prompt_rewriter`, and `output_compression`.
+- **Optional SVG author tuning:** `svg: { model, reasoning: { effort: "none" | "minimal" | "low" | "medium" | "high" | "xhigh" | "max" } }` — independent of image `complexity` (which controls the reference image).
+- **Billing:** bills both the image model's reference-image tokens and the SVG author's tokens (`svg_usage`).
+
+```text
+Subject: "Field & Flour" artisan bakery emblem — a golden rustic sourdough loaf flanked
+  by two minimalist wheat sprigs above a two-line cream serif wordmark "FIELD & FLOUR"
+Important Details: flat vector geometry, crisp scalable paths, limited 3-color palette
+  (#1E2B24 deep pine, #D9A441 warm wheat, #F7F1E3 cream), balanced negative space
+Use Case: reusable scalable brand logo
+Constraints: single centered emblem, clean vector shapes, no photorealistic shading,
+  no gradients unless essential, no extra text, no background clutter
+```
+*(Settings: `model: gpt-image-2.6-sunburst`, `output_format: svg`, `background: transparent`, `n: 1`.)*
+
+### 2. Native Animated Looping GIF (`output_format: "gif"`, 2.6 Generations & Edits)
+
+Creates short looping animations (brand mascots, social reactions, product motion, animated storyboards — even from a rough sketch).
+- **Parameters:** `frame_count`: integer `2`–`16` (default `9`); `frame_duration_ms`: `20`–`655350` (default `200`, rounded to nearest 10 ms — e.g., 9 frames × 200 ms = 1.8s loop). Typical size: `512x512`.
+- **Restrictions:** No `stream`, `partial_images`, `mask`, or `output_compression`.
+- **Prompting rule for smooth loops:** Always specify a **clear starting pose**, the **micro-action arc**, a **return to the starting pose**, and explicitly lock the camera (`"Keep the camera still. Make the motion loop smoothly."`).
+
+```text
+A little monkey in an olive-green hooded coat stands in a snowy pine forest at dusk.
+A wooden cabin glows in the background. The monkey holds a glowing amber paper lantern
+at chest height, slowly lifts it, looks up and blinks, then lowers it back to its
+starting pose. Keep the lantern in its hands and the camera still. Make the motion loop smoothly.
+```
+*(Settings: `model: gpt-image-2.6-sunburst`, `output_format: gif`, `size: 512x512`, `quality: high`, `frame_count: 9`, `frame_duration_ms: 200`.)*
+
+*(Alternative for sprite-sheet control: request `"Exactly 6 sequential frames arranged in a precise 3-column by 2-row grid, read left-to-right then top-to-bottom, identical panel dimensions, fixed camera, sixth frame transitions smoothly toward the first. No borders, no gutters, no panel labels."`)*
+
+---
+
+## Sizes & Transparency
+
+- **Max edge:** ≤ `3840` px; **both edges:** multiples of `16`.
+- **Aspect ratio:** between `1:3` and `3:1` *(for `4:1` / `8:1` extremes, use Nano Banana)*.
+- **Total pixels:** `655,360` to `8,294,400` (above `2560x1440` is experimental; max `3840x2160`).
+- **Common presets:** `1024x1024`, `1536x1024`, `1024x1536`, `1536x864` (16:9 slide), `1088x1360` (4:5 ad, divisible by 16), `2048x2048`, `3840x2160`.
+- **`background`:** `auto` | `opaque` | `transparent` (use `png`, `webp`, or `svg`; always inspect the decoded alpha channel).
+
+---
 
 ## Text in Image
 
-- Литеральный текст в `"..."` или ALL CAPS.
-- Укажи, **сколько раз** текст должен появиться («render the tagline exactly once»).
-- Шрифт, размер, цвет, позиция — явно.
-- Сложные слова и бренды: спеллинг по буквам.
-- Защита от мусора: «**no extra text, no duplicate text, no watermarks**».
-- Для нечитаемого мелкого текста: «**100 percent readable and physically believable**».
-- Маленький/плотный/multi-font → `quality: high` минимум; print-ready плотная типографика → `xhigh`.
+- Put literal copy in `"..."` or ALL CAPS.
+- Specify occurrence count (`"render the tagline exactly once"`).
+- Name font weight, size, color, and position explicitly; spell unusual brand names cleanly.
+- Anti-hallucination guard: `"no extra text, no duplicate text, no watermarks"`.
+- For small copy: `"100 percent readable and physically believable"` + `quality: high` (or `xhigh` for print-ready dense type).
 
-## Editing — двухколоночная логика
+---
 
-Endpoint: `images.edit` (OpenAI API) или `openai/gpt-image-2.5-flare/edit` · `openai/gpt-image-2.5-sunburst/edit` (fal/wavespeed-провайдеры). Для edit-heavy пайплайнов приоритет Sunburst.
+## Editing — Two-Column Logic, Markup Overlays & Masks
 
-```
+Endpoint: `POST /v1/images/edits` (2.6 & 2.5) or Responses API `image_generation` tool (2.5 only). On 2.6, start targeted edits with **`complexity: low`** so untouched areas stay locked. Omit deprecated `input_fidelity` (high fidelity is always on).
+
+```text
 Change: [single concrete change]
 Preserve: face, identity, pose, lighting, framing, background, geometry, text, layout
 Constraints: no extra objects, no redesign, no drift
 ```
 
-**Правила edit:**
-- **Один edit за итерацию.** Не пытайся менять всё разом.
-- **Preserve list повторять каждую итерацию.** «Same style as before» несёт контекст, но при drift — restate critical constraints.
-- **Surgical edits:** явно перечисли что НЕ трогать (saturation, contrast, layout, arrows, labels, camera angle).
-- Input fidelity всегда high — отдельного параметра нет.
-- Опционально: маска для точечных edits (см. editing with a mask в офф. доке).
+### Markup-Guided Edits (2.6 & 2.5 Image API)
 
-### Edit-паттерны
+Instead of painting a strict binary alpha mask, pass the original image (`image`) plus a **transparent PNG annotation overlay** (`markup`) of the exact same pixel dimensions with a hand-drawn circle/arrow marking the target:
+- `markup` applies only to the **first** input image; additional images act as references.
+- **Omit `mask`** when sending `markup`.
+- Always end with a removal line for the drawn mark:
 
-**Virtual try-on:** «Change garments only. Preserve exact face, body shape, pose, hair, expression, background, camera angle. Match lighting/shadows so outfit looks naturally worn.»
-
-**Object removal:** «Remove [X]. Do not change anything else.»
-
-**Lighting/weather swap:** «Change ONLY environmental conditions: lighting direction/quality, shadows, atmosphere, precipitation. Preserve identity, geometry, camera angle, object placement.»
-
-**Interior swap:** «Swap [furniture]. Preserve camera angle, lighting, shadows, surrounding context. Photorealistic contact shadows.»
-
-**Translate in place:** «Translate the text in the infographic to [lang]. Do not change any other aspect of the image.» — потом проверь перевод и слова, оставшиеся на исходном языке.
-
-**Sketch-to-render:** «Turn this drawing into a photorealistic image. Preserve the exact layout, proportions, and perspective. Choose realistic materials and lighting consistent with the sketch intent. Do not add new elements or text.»
-
-## Multi-Image — до 16 рефов
-
-Индексируй с **ролью**, не только номером (subject / style / clothing / background):
+```text
+Recolor the striped vase inside the red circle to solid cobalt blue ceramic.
+Keep its shape, the dried stems, and the rest of the kitchen unchanged.
+Remove the red circle from the finished photo.
 ```
+
+### Alpha Mask Edits (Image API & Responses API)
+
+When using `mask` instead of `markup`: mask must match image format and dimensions (< 50 MB) and **must contain an alpha channel** (transparent pixels = edit region).
+
+### Core Edit Patterns
+
+- **Virtual try-on:** `"Change garments only. Preserve exact face, body shape, pose, hair, expression, background, camera angle. Match lighting/shadows so outfit looks naturally worn."`
+- **Object removal:** `"Remove [X]. Do not change anything else."`
+- **Lighting/weather swap:** `"Change ONLY environmental conditions: lighting direction/quality, shadows, atmosphere, precipitation. Preserve identity, geometry, camera angle, object placement."`
+- **Translate in place:** `"Translate the text in the infographic to [language]. Do not change any other aspect of the image."`
+- **Transparent cutout:** `"Extract the product from the input image and isolate it on a fully transparent background. Centered product, crisp silhouette, no halos/fringing. Preserve product geometry and label legibility exactly. Do not add a solid backdrop, checkerboard, scenery, or shadow."`
+
+---
+
+## Multi-Image — Up to 16 References
+
+Index every reference with an explicit role (and state what NOT to copy when using layout/ad references):
+
+```text
 Image 1: base scene
 Image 2: jacket reference (apply only the jacket fabric/cut to subject in Image 1)
 Image 3: lighting reference (apply golden-hour quality from Image 3)
 ```
 
-## Style Transfer
-
-Не пиши абстрактно («minimalist», «editorial»). Назови конкретные визуальные свойства референса: палитра, edge treatment, силуэт, обработка теней, plane логика. Референсу — явную роль: «use the palette and texture from the input image».
-
-## World Knowledge
-
-GPT Image 2.5 умеет домысливать контекст: «Bethel, NY, August 1969» → выведет Woodstock-эстетику. Используй: дай исторический/культурный анкер, не расписывай каждую деталь — но проверяй одежду, стейджинг и окружение на историческую точность.
-
-## Iteration Strategy
-
-- Стартуй с **чистого** базового промпта.
-- Один change за раунд. «Make lighting warmer», «remove extra tree», «restore original background».
-- При drift — перечисли invariants заново.
-- Для длинных промптов — labeled sections, не одна простыня.
-- Character consistency в серии: создай character reference одним прогоном, дальше переиспользуй картинку как input и **повторяй defining details персонажа в каждом промпте**.
-
-## Check the Result (чек-лист офф. доки)
-
-- Текст точен и читаем? Лейблы и связи на диаграммах корректны?
-- Identity, форма продукта, лейблы, детали референсов не уплыли?
-- Edit изменил только запрошенное?
-- Если нужна прозрачность — в файле реальный alpha-канал, а не закрашенный фон?
-
 ## Use-Case Templates
 
 ### Photoreal Editorial
-```
+```text
 Scene: [location, time, weather]
 Subject: [who, action, framing]
 Important Details: [lens feel, light source, surface wear, imperfections, real texture]
@@ -160,29 +199,19 @@ Use Case: editorial photograph, looks like a real photo
 Constraints: no glamorization, no heavy retouching, no studio gloss
 ```
 
-### Product Mockup (Clean Background)
-```
-Scene: plain white opaque background
-Subject: [product] centered
-Important Details: crisp silhouette, no halos/fringing, light contact shadow,
-  preserve label legibility exactly, preserve geometry
-Use Case: product mockup
-Constraints: no restyling, only background removal + light polish
-```
-
 ### UI Mockup
-```
-Scene: [device frame, e.g. iPhone 15 Pro]
+```text
+Scene: [device frame, e.g. iPhone 16 Pro]
 Subject: [screen/app name] — describe AS IF IT EXISTS, not concept art
 Important Details: layout, hierarchy, real interface elements, exact copy in quotes,
   typography behavior, spacing, state
 Use Case: shipped product screenshot
 Constraints: no sketch language, no placeholder text, no Lorem Ipsum
-Quality: high (for small UI text)
 ```
+*(Settings: `quality: high`, `complexity: high` on 2.6.)*
 
 ### Marketing Creative with Text
-```
+```text
 Scene: [environment]
 Subject: [hero element]
 Important Details: [composition, palette, mood]
@@ -190,38 +219,15 @@ Use Case: ad creative for [audience]
 Text: "EXACT HEADLINE" in [font style], [color], [position], exactly once
       "exact subhead" in [font style], [color], [position]
 Constraints: no extra text, no duplicate text, no watermarks, no unrelated logos
-Quality: high
 ```
+*(Settings: `quality: high`, custom 4:5 Meta size `1088x1360`.)*
 
-### Infographic / Diagram
-```
-Title: "[TITLE]"
-Content flow: [step 1] → [step 2] → [step 3]
-Visual format: [layout type — flowchart, pyramid, isometric, etc.]
-Use Case: educational infographic for [audience]
-Constraints: readable labels at all sizes, clear hierarchy, no clutter,
-  no decorative noise, ample whitespace
-Quality: high
-Size: 1536×1024
-```
+## Check the Result (Official Checklist)
 
-### Logo (transparent)
-```
-Subject: [brand] logo — [defining shapes], flat design, minimal strokes,
-  no gradients unless essential, legible at small and large sizes
-Use Case: reusable brand mark
-Constraints: single centered logo, generous padding, clean alpha edges,
-  no solid backdrop, no scenery, no checkerboard, no watermark
-Background: transparent · Format: png
-```
-
-## Migration from GPT Image 2 / 1.5 / 1
-
-- Промпты, референсы, размеры переносятся как есть — первый прогон делай без изменений и сравни.
-- `quality` не мапится 1:1: шкала новая. Реши, что важнее — та же fidelity (старый `medium` ≈ новый `high`) или то же имя тира дешевле.
-- `input_fidelity` (был в 1.5/1) убрать — high всегда.
-- Стартовая точка: Sunburst для качества → если проходит, проверь Flare ради latency; либо сразу Flare, если GPT Image 2 уже устраивал.
-- Смотри instruction following, identity/product preservation, точность текста, unwanted changes, transparency; повторяй запросы для оценки консистентности. Для editing-пайплайнов тестируй всю цепочку edits, не только шаги по отдельности.
+- Is every text string accurate, spelled cleanly, and legible at all sizes?
+- Did identity, product shape, labels, and reference details hold without drift?
+- Did the edit modify ONLY the requested region (and remove any red markup circle)?
+- For transparent PNG/WebP/SVG, does the decoded file have a real alpha channel (no painted backdrop)?
 
 ---
 
