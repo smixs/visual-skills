@@ -186,7 +186,7 @@ None of this is advice the agent is free to skip. `dramaturgy.md` loads before a
     <th colspan="6" align="center"><sub>IMAGE · DEDICATED MODEL FILE, EXACT SYNTAX</sub></th>
   </tr>
   <tr>
-    <td colspan="3" align="center" width="360"><a href="image/references/nano-banana.md"><img width="38" alt="Nano Banana" src="assets/logos/nanobanana-color.svg"><br><b>Nano Banana</b></a><br><sub>2 Lite · 2 · Pro <em>(Gemini image family)</em></sub></td>
+    <td colspan="3" align="center" width="360"><a href="image/references/nano-banana.md"><img width="38" alt="Nano Banana" src="assets/logos/nanobanana-color.svg"><br><b>Nano Banana</b></a><br><sub>3 · 2.1 · 2 Lite · 2 · Pro <em>(Gemini image family)</em></sub></td>
     <td colspan="3" align="center" width="360"><a href="image/references/gpt-image.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/openai-dark.svg"><img width="38" alt="GPT Image" src="assets/logos/openai.svg"></picture><br><b>GPT Image</b></a><br><sub>2.5 Flare · 2.5 Sunburst · legacy 2</sub></td>
   </tr>
   <tr>
@@ -207,7 +207,7 @@ None of this is advice the agent is free to skip. `dramaturgy.md` loads before a
 
 </div>
 
-Model files are updated as new versions ship — Seedance 2.5 has a dedicated production reference built from ByteDance's official guides of July 31, 2026 (30-second single-pass clips, 60s extension, 30-180s Ultra Long mode, 50 reference inputs, video editing, 3D camera blockout); Kling 3.0 Turbo and Omni and Nano Banana 2 Lite are already in.
+Model files are updated as new versions ship — **Nano Banana 3** (December 2026) has dedicated references for native RGBA transparency, 3–6 layer PNG decomposition, editable layered SVG, hard binary masks, 8K direct upsampling, and zero-shot dense visual perception (segmentation, metric depth, 3D surface normals); Seedance 2.5 has a dedicated production reference built from ByteDance's official guides of July 31, 2026; Kling 3.0 Turbo and Omni and GPT Image 2.5 (Flare/Sunburst) are already in.
 
 ## How the video skill works
 
@@ -223,7 +223,7 @@ Output formats: a single prompt, a stitched multi-clip sequence with continuity 
 
 ## What the image skill does
 
-Art direction for still images: editorial and product photography, posters, UI mockups, infographics, edits with hard preservation, character continuity across a series, storyboards and animatic keyframes for the video pipeline. It picks between Nano Banana and GPT Image 2.5 per task (grounding of real places, extreme aspect ratios and cheap batches go to Nano Banana; dense text, brand assets and preservation-critical edits go to GPT Image 2.5), then writes the prompt in that model's native structure.
+Art direction for still images: editorial and product photography, posters, UI mockups, infographics, transparent PNG cutouts, 3–6 layer decomposition and parallax plates, editable layered SVG, hard-mask and multi-turn edits, zero-shot dense visual perception (segmentation masks, metric depth, 3D surface normals), character continuity across a series, storyboards and animatic keyframes for the video pipeline. It picks between Nano Banana 3 and GPT Image 2.5 per task (layers, editable SVG, native alpha, 8K upsampling, visual perception, real-place grounding and extreme aspect ratios go to Nano Banana 3; strict color/font brand control, 5-slot UI layouts and 16-reference composites go to GPT Image 2.5), then writes the prompt in that model's native structure.
 
 The two skills chain: `image` builds the character sheets and keyframes, `video` turns them into motion with a proper motion brief instead of a re-described scene.
 
@@ -282,6 +282,17 @@ cp -r visual-skills/video visual-skills/image ~/.claude/skills/
 
 ## What's new
 
+<details open>
+<summary><b>2026-12-10 — Nano Banana 3: layers, alpha, editable SVG &amp; promptable visual perception (v1.1.0)</b></summary>
+
+Full upgrade of the `image` skill to **Nano Banana 3** (`gemini-nano-banana-3`, released Dec 8, 2026), built from Google DeepMind's *Promptable Visual Perception* guide, Google Cloud's official *Ultimate Nano Banana 3 Prompting Guide*, the Gemini API docs, and the official `google-gemini/cookbook` notebooks:
+
+- New [`image/references/layers-and-assets.md`](image/references/layers-and-assets.md): native RGBA alpha transparency (anti-halo rules, partial alpha, ghost-mannequin extraction), 3–6 registered full-canvas PNG layer decomposition and direct text-to-layers parallax generation, single/multi-object cutouts plus the two-image red-box markup trick, editable layered SVG (`task: "svg_layering"`), 3-tier precision editing ladder (Keep Clause → doodles → binary PNG masks), 3D packaging wrap, font specimen swap, and direct 2K/4K/8K upsampling (`task: "upscale"`).
+- New [`image/references/visual-perception.md`](image/references/visual-perception.md): zero-shot dense visual perception via lossless RGB contracts — 5 open-ended 2D segmentation modes (crowded instance, custom-palette semantic, referring/reasoning questions, world-knowledge ordering, and `[0, 1000]` box/point JSON), steerable monocular metric depth (through-glass vs. first-surface, flat canvas vs. 3D scene), steerable camera-space 3D surface normals (occlusion removal, mirror plane vs. reflection, depicted 3D vs. physical print), and G-buffer relighting / 2.5D shader-sheet pipelines.
+- Updated router [`image/SKILL.md`](image/SKILL.md), [`image/references/models.md`](image/references/models.md) (verified Dec 2026 benchmarks and pricing), and [`image/references/nano-banana.md`](image/references/nano-banana.md) (NB3 / NB2.1 / NB2 Lite / NBP lineup, Photographer's Brief optics support, Four NB3 Habits, Video/PDF-to-image, 8K area-equivalent table, custom `WIDTHxHEIGHT`, and `v1beta` API rules).
+
+</details>
+
 <details>
 <summary><b>2026-12-06 — Retention pass</b></summary>
 
@@ -302,7 +313,7 @@ New [`video/references/seedance-25.md`](video/references/seedance-25.md), built 
 
 ## Credits
 
-Dramaturgy distilled from Walter Murch (*In the Blink of an Eye*), Akira Kurosawa, David Fincher, Steven Spielberg, Jonathan Glazer and Bong Joon Ho. Model syntax verified against official ByteDance, Kuaishou, Google and OpenAI docs plus fal.ai prompting guides, July 2026.
+Dramaturgy distilled from Walter Murch (*In the Blink of an Eye*), Akira Kurosawa, David Fincher, Steven Spielberg, Jonathan Glazer and Bong Joon Ho. Model syntax verified against official ByteDance, Kuaishou, Google (Nano Banana 3, Dec 2026) and OpenAI docs plus fal.ai prompting guides.
 
 Vendor marks in the model table come from [lobe-icons](https://github.com/lobehub/lobe-icons) (MIT). Each mark stays the property of its owner and is used here only to identify the model it labels.
 

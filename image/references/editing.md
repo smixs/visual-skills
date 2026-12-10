@@ -2,10 +2,10 @@
 
 Универсальные паттерны. Логика edit'а различается по моделям:
 
-- **Nano Banana:** conversational, без масок. «Keep X same, change Y». Хорошо понимает физику и материалы.
-- **GPT Image 2.5:** двухколоночная логика **Change / Preserve / Constraints**. Preserve list повторять каждую итерацию, иначе drift. Опционально `mask_image_url` для точечных edit'ов. Лучшая identity preservation. См. [gpt-image.md](gpt-image.md#editing--двухколоночная-логика).
+- **Nano Banana 3:** трёхступенчатая лестница правок — (1) текстовая правка + обязательный **Keep Clause** (`"Keep X identical. Change nothing else."`), (2) soft-mask разметка кругами/стрелками (лучше парой чистый + размеченный), (3) жёсткая бинарная PNG-маска (`base_image` + `mask`, до 2K). Плюс разбор сцены на 3–6 слоёв PNG и правки RGBA с сохранением альфы. См. [layers-and-assets.md](layers-and-assets.md).
+- **GPT Image 2.5:** двухколоночная логика **Change / Preserve / Constraints**. Preserve list повторять каждую итерацию, иначе drift. Опционально `mask_image_url` для точечных edit'ов. Сильная identity preservation. См. [gpt-image.md](gpt-image.md#editing--двухколоночная-логика).
 
-Общее правило: **один edit за итерацию**, не пытайся менять всё разом.
+Общее правило: **один edit за итерацию**, не пытайся менять всё разом. В сериях вариантов ветвись на 1–2 шага от утверждённого мастера, а не строй цепочку из 7–8 правок подряд (иначе детали мылятся).
 
 ## Object Removal
 ```

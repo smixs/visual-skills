@@ -2,8 +2,8 @@
 
 Универсальные стили, layout-типы, примеры. Применимо к обеим моделям, но детали рендера расходятся:
 
-- **Nano Banana:** SOTA по 100+ языкам, multi-language в одном кадре, можно называть конкретные шрифты («Century Gothic 12px», «Brush Script»). См. [nano-banana.md](nano-banana.md).
-- **GPT Image 2.5:** EXACT TEXT в `"..."` или ALL CAPS, добавляй «no extra words / no duplicate text», для мелкого текста — `quality: high`. См. [gpt-image.md](gpt-image.md).
+- **Nano Banana 3:** SOTA по 100+ языкам, multi-language в одном кадре, можно называть шрифты или передавать картинку-образец шрифта (`type specimen` как `Image 2`), а для макетов с **живым редактируемым текстом** — режим `task: "svg_layering"` (возвращает векторный SVG с `<text>` + `<g>` группами). Для мелкого текста и перевода на изогнутой упаковке ставь `2K` + `thinking_level: "high"`. См. [nano-banana.md](nano-banana.md) и [layers-and-assets.md](layers-and-assets.md).
+- **GPT Image 2.5:** EXACT TEXT в `"..."` или ALL CAPS, добавляй «no extra words / no duplicate text», для мелкого текста — `quality: high`. Сильнее по строгому Color/Font Control. См. [gpt-image.md](gpt-image.md).
 
 ## Prompt Structure
 
