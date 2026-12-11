@@ -2,6 +2,10 @@
 
 # 🎬 Visual Skills — AI Film Director for Your Movie
 
+[![Try Image Prompt Studio on Socialistic](https://socialistic.ai/api/embed/image-26824f?lang=en)](https://socialistic.ai/en/skill/image-26824f?utm_source=github&utm_medium=readme&utm_campaign=gpt-image-2-design-taste-social-leads&utm_content=badge)
+
+[Open Image Prompt Studio in the browser](https://socialistic.ai/en/skill/image-26824f?utm_source=github&utm_medium=readme&utm_campaign=gpt-image-2-design-taste-social-leads&utm_content=hyperlink) to turn a visual brief into a GPT Image 2.5 or Nano Banana prompt with zero setup.
+
 ![Visual Skills — AI film director for your agent: a directors chair, a camera on a dolly and a figure with an umbrella on a rainy neon street](assets/hero.webp)
 
 [![skills.sh](https://skills.sh/b/smixs/visual-skills)](https://skills.sh/smixs/visual-skills)
