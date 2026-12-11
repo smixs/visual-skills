@@ -69,7 +69,7 @@ Pick zero or more, depending on what the user asked for:
 - Sequential narrative (storyboard, comic, panel sequence) → [storyboards.md](references/storyboards.md)
 - Sketch → final, wireframes, structural input → [structural.md](references/structural.md)
 - 2D → 3D, floor plans, isometric → [dimensional.md](references/dimensional.md)
-- **Vision analysis / image-to-prompt / style transfer from a reference image** → [vision-decomposer.md](references/vision-decomposer.md). Load this whenever the user attaches an image and asks to recreate, match, decompose, or transfer its style.
+- **Vision analysis / taste extraction / image-to-prompt / style transfer from a reference image** → [vision-decomposer.md](references/vision-decomposer.md). Load this whenever the user attaches or links an image and asks to extract its visual taste (`Feels / Palette shares / Contrastive Rules / Signature / Avoid`), recreate, match, decompose, or transfer its style onto a new carrier without leaking source copy.
 - **Multi-panel compositions** (grids, collages, storyboard sheets in ONE image) → [multi-panel.md](references/multi-panel.md). 9-cell TVC grids, 2x2 portrait grids, 3-panel campaign collages, 4x3 borderless grids, 6-frame cinematic sequences, before/after splits, 12-panel storyboard posters.
 - **Industry pattern libraries** — proven prompt templates by vertical. Load the matching file:
   - E-commerce product shots → [patterns/ecommerce.md](references/patterns/ecommerce.md)

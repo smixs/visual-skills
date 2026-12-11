@@ -18,3 +18,11 @@ de-slop discipline (image/references/de-slop.md), story-arc selection
 duration (image/references/multi-panel.md), the Style DNA + Reject Checklist
 method (image/references/patterns/poster-illustration.md), and named deck styles
 (image/references/slides.md).
+
+Measured taste-extraction discipline — palette area-share measurement, medium-honest
+mark selection, contrastive single-line rules ("only rules a capable model would get
+wrong without them"), relational layout shares instead of pixel coordinates,
+signature-vs-application separation with zero source leakage, and the ordered 1:1
+visual diff checklist (image/references/vision-decomposer.md) — was adapted after
+studying https://github.com/ibelick/skills (MIT License, Copyright (c) 2026 Julien
+Thibeaut).
