@@ -227,6 +227,21 @@ Art direction for still images: editorial and product photography, posters, UI m
 
 The two skills chain: `image` builds the character sheets and keyframes, `video` turns them into motion with a proper motion brief instead of a re-described scene.
 
+### Two ways to choose an image style
+
+| Command | What you get |
+|---|---|
+| `random` · `рандом` | [Style Roulette](image/references/style-roulette.md) draws a medium, a visual language and a palette. Ask for a deep draw to add a second material and a composition. |
+| `extract` · `экстракт` | [Style extraction](image/references/vision-decomposer.md) turns a reference into a reusable style guide and prompt, including color proportions, typography, spacing and signature details. |
+
+Use either keyword in the `image` skill. If your agent needs an explicit invocation, select `image` first (for example, `/image random` in a standalone Claude Code installation).
+
+> **random** — Give me three directions for a square jazz poster. Keep the title “Night Flight” in all three.
+
+> **extract** — Use the attached poster’s palette and type proportions for a book cover. Keep the new title “Low Tide”.
+
+Style Roulette runs locally with Python 3 and the [bundled script](image/scripts/style-roulette.py). It works with just the `image` folder. To try a draw from the repository root, run `python3 image/scripts/style-roulette.py --deep --json`.
+
 ## Works with creative-director
 
 These skills shoot the film. The idea and the script come from their sibling skill — **[creative-director](https://github.com/smixs/creative-director-skill)**: an AI creative director that develops ideas and scripts for commercials (and far beyond advertising) with world-class ideation methodologies, recursive scoring and a library of 571 legendary campaigns.
@@ -283,6 +298,13 @@ cp -r visual-skills/video visual-skills/image ~/.claude/skills/
 ## What's new
 
 <details open>
+<summary><b>2026-12-14 — Style Roulette and style extraction shortcuts (v1.3.0)</b></summary>
+
+The `image` skill now includes Style Roulette from [Visual Story](https://github.com/smixs/visual-story). Use `/image random` to explore a new direction or `/image extract` with a reference to capture its style. Combine them to vary selected details while keeping the reference’s signature.
+
+</details>
+
+<details>
 <summary><b>2026-12-10 — Nano Banana 3 &amp; GPT Image 2.6 (v1.2.0)</b></summary>
 
 Full upgrade of the `image` skill (all updated references standardized in English) covering the complete **Nano Banana** (`3`, `2.1`, `2`, `2 Lite`, `Pro`) and **GPT Image** (`2.6` and `2.5` `Flare` / `Sunburst`) families, built from official Google DeepMind, Google Cloud, Gemini Cookbook, and OpenAI docs:

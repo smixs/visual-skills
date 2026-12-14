@@ -2,17 +2,17 @@
 name: image
 license: CC-BY-4.0 (attribution required — Serge Shima, github.com/smixs/visual-skills)
 description: >
-  Image prompting skill for the Nano Banana family (NB3 / NB2.1 / NB2 / NB2 Lite / NBP) and
-  GPT Image family (2.6 & 2.5 Flare/Sunburst). Writes ready-to-use prompts with model, quality,
-  complexity, thinking, format, and size recommendations. Use when: "нарисуй", "сгенерируй
-  картинку", "image prompt", "промпт для картинки", blog covers, slides, posters, product shots,
-  UI mockups, storyboards, character sheets, edit/colorize, style transfer, vision analysis,
-  image-to-prompt, nb, NB3, NB2.1, NB2, NBP, nano banana, gpt-image-2.6, gpt-image-2.5,
-  multi-panel grids, transparent PNG cutouts, layer decomposition, parallax layers, editable SVG,
-  animated GIFs, markup/mask editing, 8K upscaling, dense visual perception (segmentation masks,
-  depth maps, 3D surface normals), ecommerce product photography, fashion editorial,
-  food/beverage ads, cinematic portraits. Do NOT use for: video (use video skill), 3D models,
-  audio, non-image tasks.
+  Image prompts, Style Roulette and reference style extraction. Use when the entire message
+  is "рандом" or "random" (new visual style), "экстракт" or "extract" (reference style),
+  even without a subject or attachment. Also use for "random style", "surprise me with a look",
+  "match this reference", "нарисуй", "сгенерируй картинку", "промпт для картинки" or "image prompt"
+  for Nano Banana (nb, NB3, NB2.1, NB2, NB2 Lite, NBP)
+  and GPT Image (gpt-image-2.6 and gpt-image-2.5 Flare/Sunburst). Covers image-to-prompt, style transfer, edit/colorize,
+  blog covers, slides, posters, product shots, UI mockups, storyboards, character sheets,
+  multi-panel grids, transparent PNG cutouts, layer decomposition, parallax, editable SVG, animated GIFs,
+  markup and mask edits, 8K upscaling, segmentation masks, depth maps, 3D surface normals,
+  ecommerce product photography, fashion editorial, food/beverage ads and cinematic portraits. Do NOT use for
+  video prompts, 3D models or non-visual uses of these words.
 ---
 
 # Image Prompting — Nano Banana & GPT Image
@@ -26,6 +26,18 @@ The body of this SKILL.md is intentionally thin so you cannot fake a result by r
 - **Motion, clips, montage** (Seedance, Kling, Veo, any image-to-video): use the sibling `video` skill. This skill's storyboard, keyframe, and parallax-layer outputs feed it. *(Short 2–16 frame looping GIFs belong here via GPT Image 2.6.)*
 - **No idea or script yet** (user wants a concept or an ad scenario, not a picture): if the `creative-director` skill is installed, start there — it develops ideas and scripts for commercials and beyond ([github.com/smixs/creative-director-skill](https://github.com/smixs/creative-director-skill)).
 - **A concrete image, layered asset, SVG, looping GIF, or dense perception map is needed** — this skill. Continue below.
+
+## Choose a visual direction
+
+Treat these words as commands on their own or in an image brief. Skip this section for ordinary prompts and edits with a specified look.
+
+| Request | Action |
+|---|---|
+| `random` / `рандом`, or a request for a surprise visual style | Follow [Style Roulette](references/style-roulette.md) and run the bundled [script](scripts/style-roulette.py). With no subject, return the drawn style and a reusable `{SUBJECT}` prompt. |
+| `extract` / `экстракт`, or a request to match a reference | Use [Vision & Taste Decomposer](references/vision-decomposer.md). Use the supplied image or link. If none is available, ask for it and pause extraction. |
+| Both commands | Extract first. Preserve the reference’s signature and explicit constraints. Randomize only the properties the user leaves open. |
+
+Continue with the model reading order before writing the prompt. Keep the same direction across a series unless the user asks for alternatives.
 
 ---
 
